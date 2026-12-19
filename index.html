@@ -1,15 +1,26 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SNLOVE | Together, Wherever</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
-:root{--ice:#eaf6ff;--blue:#cce8fa;--accent:#83b9df;--dark:#416987;--text:#39566e;--muted:#819caf;--line:#e5f1f9;--shadow:0 8px 30px rgba(100,155,190,.10)}
+:root {
+ --ice:#eaf6ff;
+ --blue:#cce8fa;
+ --accent:#83b9df;
+ --dark:#416987;
+ --text:#39566e;
+ --muted:#819caf;
+ --line:#e5f1f9;
+ --white:#fff;
+ --shadow:0 8px 30px rgba(100,155,190,.10);
+}
 *{box-sizing:border-box}
 body{margin:0;background:#f4faff;color:var(--text);font-family:'DM Sans',sans-serif}
 button,input,textarea,select{font:inherit}
@@ -84,24 +95,25 @@ textarea{min-height:110px;resize:vertical}
 .notice{background:#fff9e9;border:1px solid #f3e5bd;padding:12px;border-radius:12px;font-size:12px;color:#8a7548;line-height:1.5}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){
-.sidebar{transform:translateX(-100%);transition:.25s;box-shadow:var(--shadow)}
-.sidebar.open{transform:translateX(0)}
-.main{margin-left:0;width:100%;padding:18px 14px}
-.mobile-menu{display:inline-block}
-.hero{padding:23px}
-.hero h1{font-size:26px}
-.hero:after{font-size:130px;right:0}
-.two-columns{grid-template-columns:1fr}
-.memory-grid{grid-template-columns:repeat(2,1fr)}
-.pill{display:none}
-.grid{gap:9px}
-.card{padding:15px}
+ .sidebar{transform:translateX(-100%);transition:.25s;box-shadow:var(--shadow)}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0;width:100%;padding:18px 14px}
+ .mobile-menu{display:inline-block}
+ .hero{padding:23px}
+ .hero h1{font-size:26px}
+ .hero:after{font-size:130px;right:0}
+ .two-columns{grid-template-columns:1fr}
+ .memory-grid{grid-template-columns:repeat(2,1fr)}
+ .pill{display:none}
+ .grid{gap:9px}
+ .card{padding:15px}
 }
 </style>
 </head>
 
 <body>
 
+<!-- LOGIN AND SIGNUP -->
 <section id="authView" class="auth-wrap">
  <div class="auth-card">
   <div class="brand">SN<span>♡</span>LOVE</div>
@@ -119,13 +131,10 @@ textarea{min-height:110px;resize:vertical}
     <label>Your name</label>
     <input id="authName" autocomplete="name" placeholder="Your name">
    </div>
-
    <label>Email</label>
    <input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com">
-
    <label>Password</label>
    <input id="authPassword" type="password" autocomplete="current-password" required minlength="8" placeholder="At least 8 characters">
-
    <button class="primary" style="width:100%" id="authSubmit">Log in</button>
   </form>
 
@@ -134,6 +143,7 @@ textarea{min-height:110px;resize:vertical}
  </div>
 </section>
 
+<!-- MAIN APPLICATION -->
 <div id="appView" class="layout hidden">
 <aside class="sidebar" id="sidebar">
  <div class="logo">SN<span>♡</span>LOVE</div>
@@ -174,10 +184,11 @@ textarea{min-height:110px;resize:vertical}
  </div>
  <div class="top-actions">
   <span class="pill">♡ Just for two</span>
-  <span class="status" id="connectionBadge">Checking connection</span>
+  <span class="status" id="connectionBadge">Local demo mode</span>
  </div>
 </header>
 
+<!-- DASHBOARD -->
 <section class="page active" id="dashboard">
  <div class="hero">
   <h1>Welcome to SNLOVE ♡</h1>
@@ -186,24 +197,11 @@ textarea{min-height:110px;resize:vertical}
  </div>
 
  <h3 class="section-title">Your Little World</h3>
-
  <div class="grid">
-  <div class="card feature-card" onclick="showPage('location')">
-   <div class="stat-icon">🌍</div><h3>Location</h3>
-   <p>Share locations only when both people choose.</p>
-  </div>
-  <div class="card feature-card" onclick="showPage('letters')">
-   <div class="stat-icon">💌</div><h3>Love Letters</h3>
-   <p>Write and keep letters together.</p>
-  </div>
-  <div class="card feature-card" onclick="showPage('anniversary')">
-   <div class="stat-icon">🩵</div><h3>Anniversary</h3>
-   <p>Count the days together.</p>
-  </div>
-  <div class="card feature-card" onclick="showPage('memories')">
-   <div class="stat-icon">📸</div><h3>Memories</h3>
-   <p>Keep your favorite moments.</p>
-  </div>
+  <div class="card feature-card" onclick="showPage('location')"><div class="stat-icon">🌍</div><h3>Location</h3><p>Share locations only when both people choose.</p></div>
+  <div class="card feature-card" onclick="showPage('letters')"><div class="stat-icon">💌</div><h3>Love Letters</h3><p>Write and keep letters together.</p></div>
+  <div class="card feature-card" onclick="showPage('anniversary')"><div class="stat-icon">🩵</div><h3>Anniversary</h3><p>Count the days together.</p></div>
+  <div class="card feature-card" onclick="showPage('memories')"><div class="stat-icon">📸</div><h3>Memories</h3><p>Keep your favorite moments.</p></div>
  </div>
 
  <div class="two-columns">
@@ -224,3 +222,1033 @@ textarea{min-height:110px;resize:vertical}
   <div id="recentActivity" class="empty">Your shared activity will appear here once you connect your partner.</div>
  </div>
 </section>
+
+<!-- PARTNER CONNECTION -->
+<section class="page" id="connection">
+ <h2 class="page-heading">Partner connection ♡</h2>
+ <p class="muted">Create a private shared space with someone who accepts your invitation.</p>
+ <div class="card">
+  <h3>Your invitation</h3>
+  <p>Generate an invitation code and share it privately with your partner.</p>
+  <button class="primary" onclick="createInvite()">Generate invitation code</button>
+  <div id="inviteOutput" class="item hidden"></div>
+ </div>
+ <div class="card">
+  <h3>Accept an invitation</h3>
+  <label>Partner invitation code</label>
+  <input id="inviteCode" placeholder="Paste invitation code">
+  <button class="primary" onclick="acceptInvite()">Connect partner</button>
+ </div>
+ <div class="card">
+  <h3>Connection status</h3>
+  <p id="coupleInfo">You are not connected yet.</p>
+  <button class="danger" onclick="disconnectPartner()">Disconnect partner</button>
+ </div>
+</section>
+
+<!-- LOCATION -->
+<section class="page" id="location">
+ <h2 class="page-heading">Our Location 🌍</h2>
+ <p class="muted">Location sharing is optional. You can stop sharing at any time.</p>
+ <div class="notice">Only share your location if you feel comfortable. Both people must choose to share. This demo does not transmit locations to another device.</div>
+ <div id="map" class="map" style="margin:14px 0"></div>
+ <div class="card">
+  <h3>Your location sharing</h3>
+  <p id="locationResult">Location sharing is off.</p>
+  <div class="row">
+   <button class="primary" onclick="startLocation()">Start sharing my location</button>
+   <button class="secondary" onclick="stopLocation()">Stop sharing</button>
+  </div>
+  <p class="small">Your browser will ask permission. This demo displays your location on this device only.</p>
+ </div>
+ <div class="card">
+  <h3>Partner location</h3>
+  <p id="partnerLocation">No partner location is being shared.</p>
+ </div>
+</section>
+
+<!-- LETTERS -->
+<section class="page" id="letters">
+ <h2 class="page-heading">Love Letters 💌</h2>
+ <p class="muted">Some feelings deserve to be written down.</p>
+ <div class="card">
+  <h3>Write a letter</h3>
+  <label>Title</label>
+  <input id="letterTitle" placeholder="A letter for you...">
+  <label>To</label>
+  <input id="letterTo" placeholder="Partner's name">
+  <label>Your letter</label>
+  <textarea id="letterContent" placeholder="Write your letter..."></textarea>
+  <label class="checkline"><input id="letterScheduled" type="checkbox"> Save as a draft</label>
+  <button class="primary" onclick="saveLetter()">Save letter ♡</button>
+ </div>
+ <h3 class="section-title">Our Letters</h3>
+ <div id="letterList" class="empty">No letters yet.</div>
+</section>
+
+<!-- ANNIVERSARY -->
+<section class="page" id="anniversary">
+ <h2 class="page-heading">Our Anniversary ♡</h2>
+ <div class="card">
+  <h3>Our special date</h3>
+  <label>Relationship start date</label>
+  <input type="date" id="startDate">
+  <button class="primary" onclick="saveAnniversary()">Save anniversary</button>
+ </div>
+ <div class="countdown">
+  <span>WE HAVE BEEN TOGETHER FOR</span>
+  <strong id="totalDays">0</strong>
+  <span>beautiful days ♡</span>
+ </div>
+ <div class="grid">
+  <div class="card"><h3 id="months">0</h3><p>Months together</p></div>
+  <div class="card"><h3 id="years">0</h3><p>Years together</p></div>
+ </div>
+ <div class="card"><h3>Next anniversary</h3><p id="nextAnniversary">Set your relationship date to begin.</p></div>
+</section>
+
+<!-- MEMORIES -->
+<section class="page" id="memories">
+ <h2 class="page-heading">Our Memories 📸</h2>
+ <div class="card">
+  <h3>Add a memory</h3>
+  <label>Title</label>
+  <input id="memoryTitle" placeholder="Our first picture...">
+  <label>Description</label>
+  <textarea id="memoryDescription" placeholder="Tell your story..."></textarea>
+  <label>Choose picture</label>
+  <input type="file" id="memoryImage" accept="image/*">
+  <button class="primary" onclick="addMemory()">Save memory ♡</button>
+ </div>
+ <h3 class="section-title">Our Gallery</h3>
+ <div id="memoryList" class="memory-grid"><div class="empty">No memories yet.</div></div>
+</section>
+
+<!-- CALENDAR -->
+<section class="page" id="calendar">
+ <h2 class="page-heading">Shared calendar ▦</h2>
+ <div class="card">
+  <h3>Add a special date</h3>
+  <label>Event name</label>
+  <input id="eventTitle" placeholder="Birthday, anniversary...">
+  <label>Date</label>
+  <input id="eventDate" type="date">
+  <label>Notes</label>
+  <textarea id="eventNotes" placeholder="Optional details"></textarea>
+  <button class="primary" onclick="addEvent()">Add event</button>
+ </div>
+ <div id="eventList" class="empty">No events yet.</div>
+</section>
+
+<!-- DAILY QUESTIONS -->
+<section class="page" id="moments">
+ <h2 class="page-heading">Little daily moments ✧</h2>
+ <div class="card">
+  <h3>Question of the day</h3>
+  <p id="dailyQuestion" style="font-size:18px;color:var(--dark)">What is one small thing that made you happy today?</p>
+  <button class="secondary" onclick="nextQuestion()">New question</button>
+  <label style="display:block;margin-top:15px">Your answer</label>
+  <textarea id="dailyAnswer" placeholder="Write your answer..."></textarea>
+  <button class="primary" onclick="saveAnswer()">Save answer</button>
+  <p id="answerStatus" class="small"></p>
+ </div>
+</section>
+
+<!-- MILESTONES -->
+<section class="page" id="milestones">
+ <h2 class="page-heading">Our milestones ✦</h2>
+ <div class="card">
+  <h3>Add a milestone</h3>
+  <label>Milestone title</label>
+  <input id="mileTitle" placeholder="Our first meeting...">
+  <label>Date</label>
+  <input id="mileDate" type="date">
+  <label>Story</label>
+  <textarea id="mileStory" placeholder="Write what made this moment special..."></textarea>
+  <button class="primary" onclick="addMilestone()">Save milestone</button>
+ </div>
+ <div id="milestoneList" class="empty">Your milestones will appear here.</div>
+</section>
+
+<!-- SURPRISE BOX -->
+<section class="page" id="surprises">
+ <h2 class="page-heading">A little surprise 🎁</h2>
+ <div class="card">
+  <h3>Surprise box</h3>
+  <p class="muted">Save a little note for a future moment.</p>
+  <label>Surprise title</label>
+  <input id="surpriseTitle" placeholder="Open when you need motivation...">
+  <label>Your note</label>
+  <textarea id="surpriseText" placeholder="Write a kind note..."></textarea>
+  <button class="primary" onclick="addSurprise()">Save surprise</button>
+ </div>
+ <div class="card">
+  <h3>Random little reminder</h3>
+  <p id="randomNote">You deserve kind words on ordinary days, too. ♡</p>
+  <button class="secondary" onclick="randomLittleNote()">Show another note</button>
+ </div>
+ <div id="surpriseList" class="empty">No surprises saved yet.</div>
+</section>
+
+<!-- PLAYLIST -->
+<section class="page" id="playlist">
+ <h2 class="page-heading">Our playlist ♫</h2>
+ <div class="card">
+  <h3>Add a song link</h3>
+  <label>Song title</label>
+  <input id="songTitle" placeholder="Song title">
+  <label>Artist</label>
+  <input id="songArtist" placeholder="Artist name">
+  <label>Link (Spotify, YouTube, etc.)</label>
+  <input id="songUrl" type="url" placeholder="https://...">
+  <button class="primary" onclick="addSong()">Add to playlist</button>
+ </div>
+ <div id="songList" class="empty">Add songs that remind you of good memories.</div>
+</section>
+
+<!-- QUIZ, MEMORY JAR AND OUR SKY -->
+<section class="page" id="quiz">
+ <h2 class="page-heading">Our little activities ♡</h2>
+ <div class="card">
+  <h3 id="quizQuestion">What is one thing that always makes you smile?</h3>
+  <input id="quizAnswer" placeholder="Type your answer">
+  <button class="primary" onclick="saveQuizAnswer()">Save my answer</button>
+  <button class="secondary" onclick="nextQuizQuestion()">Next question</button>
+  <p class="small" id="quizStatus"></p>
+ </div>
+ <div class="card">
+  <h3>Memory jar</h3>
+  <label>Add a happy little moment</label>
+  <textarea id="jarText" placeholder="A small moment I want to remember..."></textarea>
+  <button class="secondary" onclick="addJarMemory()">Put it in the jar</button>
+  <div id="jarList"></div>
+ </div>
+ <div class="card">
+  <h3>Our sky ✨</h3>
+  <p class="muted">Save a special date for your own sky memory.</p>
+  <input id="skyDate" type="date">
+  <button class="secondary" onclick="saveSkyDate()">Save our sky date</button>
+  <p id="skyMessage" class="small"></p>
+ </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+ <h2 class="page-heading">Settings ⚙</h2>
+ <div class="card">
+  <h3>Your profile</h3>
+  <label>Display name</label>
+  <input id="displayName" placeholder="Your name">
+  <label>Profile picture</label>
+  <input type="file" id="profilePhoto" accept="image/*">
+  <button class="primary" onclick="saveProfile()">Save profile</button>
+ </div>
+ <div class="card">
+  <h3>Appearance</h3>
+  <label>Choose a theme</label>
+  <select id="themeChoice" onchange="changeTheme(this.value)">
+   <option value="ice">Ice blue</option>
+   <option value="lavender">Lavender</option>
+   <option value="pink">Soft pink</option>
+   <option value="dark">Midnight blue</option>
+  </select>
+ </div>
+ <div class="card">
+  <h3>Privacy</h3>
+  <p>Location sharing is off until you explicitly turn it on.</p>
+  <button class="secondary" onclick="stopLocation()">Stop location sharing</button>
+ </div>
+ <div class="card">
+  <h3>Account</h3>
+  <button class="secondary" onclick="resetPassword()">Password recovery information</button>
+  <button class="danger" onclick="logout()">Log out</button>
+ </div>
+ <p class="small">SNLOVE · Ice Blue Edition</p>
+</section>
+
+</main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const KEY = "snlove_demo_v3";
+
+let db;
+try {
+ db = JSON.parse(localStorage.getItem(KEY) || '{"users":{},"data":{}}');
+} catch {
+ db = {users:{},data:{}};
+}
+
+let currentUser = localStorage.getItem("snlove_current") || "";
+let map = null;
+let marker = null;
+let watchId = null;
+
+const defaults = () => ({
+ name:"",
+ letters:[],
+ memories:[],
+ events:[],
+ milestones:[],
+ surprises:[],
+ songs:[],
+ jar:[],
+ quiz:[],
+ anniversary:"",
+ skyDate:"",
+ theme:"ice",
+ photo:"",
+ answer:"",
+ question:0,
+ qi:0
+});
+
+function saveDB(){
+ try {
+  localStorage.setItem(KEY,JSON.stringify(db));
+ } catch(e) {
+  alert("Browser storage is full. Try removing some large photos.");
+ }
+}
+
+function data(){
+ if(!db.data[currentUser]) db.data[currentUser] = defaults();
+ return db.data[currentUser];
+}
+
+function msg(text,success=false){
+ const el=$("authMessage");
+ el.textContent=text;
+ el.style.color=success?"#3c8b70":"#b85c68";
+}
+
+function authMode(mode){
+ $("nameField").classList.toggle("hidden",mode!=="signup");
+ $("authSubmit").textContent=mode==="signup"?"Create account":"Log in";
+ $("loginTab").classList.toggle("active",mode==="login");
+ $("signupTab").classList.toggle("active",mode==="signup");
+ $("authPassword").autocomplete=mode==="signup"?"new-password":"current-password";
+ $("authForm").dataset.mode=mode;
+ msg("");
+}
+
+async function digest(value){
+ const bytes=new TextEncoder().encode(value);
+ const hash=await crypto.subtle.digest("SHA-256",bytes);
+ return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+
+$("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const email=$("authEmail").value.trim().toLowerCase();
+ const password=$("authPassword").value;
+ const mode=$("authForm").dataset.mode || "login";
+
+ if(password.length<8){
+  msg("Your password must have at least 8 characters.");
+  return;
+ }
+
+ if(!window.crypto || !crypto.subtle){
+  msg("Please open this website using HTTPS through GitHub Pages.");
+  return;
+ }
+
+ const hash=await digest(password);
+
+ if(mode==="signup"){
+  if(db.users[email]){
+   msg("This account already exists in this browser.");
+   return;
+  }
+
+  db.users[email]={
+   hash,
+   name:$("authName").value.trim() || email.split("@")[0]
+  };
+
+  db.data[email]=defaults();
+  saveDB();
+  login(email);
+ } else {
+  if(!db.users[email] || db.users[email].hash!==hash){
+   msg("Incorrect email or password, or this account is not registered in this browser.");
+   return;
+  }
+  login(email);
+ }
+});
+
+function login(email){
+ currentUser=email;
+ localStorage.setItem("snlove_current",email);
+
+ if(!db.data[email]) db.data[email]=defaults();
+
+ saveDB();
+
+ $("authView").classList.add("hidden");
+ $("appView").classList.remove("hidden");
+
+ renderAll();
+ showPage("dashboard");
+ $("connectionBadge").textContent="Local demo mode";
+}
+
+function logout(){
+ stopLocation();
+ currentUser="";
+ localStorage.removeItem("snlove_current");
+ $("appView").classList.add("hidden");
+ $("authView").classList.remove("hidden");
+ $("authPassword").value="";
+ authMode("login");
+ msg("You have logged out.",true);
+}
+
+function resetPassword(){
+ msg("Password reset emails require Supabase Auth. This local demo cannot send password recovery emails.");
+}
+
+function toggleMenu(){
+ $("sidebar").classList.toggle("open");
+}
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.toggle("active",p.id===id);
+ });
+
+ document.querySelectorAll(".nav-btn[data-page]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===id);
+ });
+
+ const button=document.querySelector('.nav-btn[data-page="'+id+'"]');
+ $("pageTitle").textContent=button?button.textContent.trim():id;
+
+ $("sidebar").classList.remove("open");
+
+ if(id==="location"){
+  setTimeout(initMap,150);
+ }
+}
+
+document.querySelectorAll(".nav-btn[data-page]").forEach(b=>{
+ b.addEventListener("click",()=>showPage(b.dataset.page));
+});
+
+function esc(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+function renderAll(){
+ const d=data();
+
+ $("profileName").textContent=d.name || db.users[currentUser].name;
+ $("displayName").value=d.name || db.users[currentUser].name;
+ $("themeChoice").value=d.theme || "ice";
+
+ applyTheme(d.theme || "ice");
+
+ $("avatar").innerHTML=d.photo
+  ?'<img alt="Profile photo" src="'+d.photo+'">'
+  :"♡";
+
+ renderLetters();
+ renderMemories();
+ renderEvents();
+ renderMilestones();
+ renderSurprises();
+ renderSongs();
+ renderJar();
+ updateAnniversary();
+
+ $("dailyAnswer").value=d.answer || "";
+ $("dailyQuestion").textContent=questions[d.question||0];
+ $("quizQuestion").textContent=quizQs[d.qi||0];
+ $("skyDate").value=d.skyDate || "";
+ $("skyMessage").textContent=d.skyDate?"Saved date: "+d.skyDate:"";
+
+ $("partnerStatus").textContent="Not connected";
+ $("coupleInfo").textContent="Partner connection requires an online database. This is currently a local demo.";
+}
+
+function renderLetters(){
+ const a=data().letters;
+ $("letterList").innerHTML=a.length
+ ?a.map((x,i)=>`
+  <div class="letter">
+   <b>${esc(x.title)}</b>
+   <div class="small">To ${esc(x.to)} · ${x.draft?"Draft":"Saved"}</div>
+   <p>${esc(x.body)}</p>
+   <button class="danger" onclick="removeItem('letters',${i})">Delete</button>
+  </div>`).join("")
+ :'<div class="empty">No letters yet.</div>';
+}
+
+function saveLetter(){
+ const title=$("letterTitle").value.trim();
+ const body=$("letterContent").value.trim();
+
+ if(!title || !body){
+  alert("Add a title and write your letter first.");
+  return;
+ }
+
+ data().letters.unshift({
+  title,
+  to:$("letterTo").value.trim() || "My person",
+  body,
+  draft:$("letterScheduled").checked
+ });
+
+ saveDB();
+
+ $("letterTitle").value="";
+ $("letterTo").value="";
+ $("letterContent").value="";
+ $("letterScheduled").checked=false;
+
+ renderLetters();
+}
+
+function renderMemories(){
+ const a=data().memories;
+
+ $("memoryList").innerHTML=a.length
+ ?a.map((x,i)=>`
+  <div class="memory">
+   ${x.image?'<img src="'+x.image+'" alt="Memory">':""}
+   <b>${esc(x.title)}</b>
+   <p>${esc(x.desc)}</p>
+   <button class="danger" onclick="removeItem('memories',${i})">Delete</button>
+  </div>`).join("")
+ :'<div class="empty">No memories yet.</div>';
+}
+
+function addMemory(){
+ const file=$("memoryImage").files[0];
+ const title=$("memoryTitle").value.trim();
+
+ if(!title){
+  alert("Add a memory title.");
+  return;
+ }
+
+ const save=image=>{
+  data().memories.unshift({
+   title,
+   desc:$("memoryDescription").value.trim(),
+   image
+  });
+
+  saveDB();
+
+  $("memoryTitle").value="";
+  $("memoryDescription").value="";
+  $("memoryImage").value="";
+
+  renderMemories();
+ };
+
+ if(file){
+  if(file.size>1500000){
+   alert("Choose an image smaller than 1.5 MB.");
+   return;
+  }
+
+  const reader=new FileReader();
+  reader.onload=()=>save(reader.result);
+  reader.readAsDataURL(file);
+ } else {
+  save("");
+ }
+}
+
+function renderEvents(){
+ const a=data().events;
+
+ $("eventList").innerHTML=a.length
+ ?a.map((x,i)=>`
+  <div class="item">
+   <b>${esc(x.title)}</b> · ${esc(x.date)}
+   <p>${esc(x.notes)}</p>
+   <button class="danger" onclick="removeItem('events',${i})">Delete</button>
+  </div>`).join("")
+ :'<div class="empty">No events yet.</div>';
+}
+
+function addEvent(){
+ const title=$("eventTitle").value.trim();
+ const date=$("eventDate").value;
+
+ if(!title || !date){
+  alert("Enter an event name and date.");
+  return;
+ }
+
+ data().events.push({
+  title,
+  date,
+  notes:$("eventNotes").value.trim()
+ });
+
+ saveDB();
+
+ $("eventTitle").value="";
+ $("eventDate").value="";
+ $("eventNotes").value="";
+
+ renderEvents();
+}
+
+function renderMilestones(){
+ const a=data().milestones;
+
+ $("milestoneList").innerHTML=a.length
+ ?a.map((x,i)=>`
+  <div class="item">
+   <b>${esc(x.title)}</b> · ${esc(x.date)}
+   <p>${esc(x.story)}</p>
+   <button class="danger" onclick="removeItem('milestones',${i})">Delete</button>
+  </div>`).join("")
+ :'<div class="empty">Your milestones will appear here.</div>';
+}
+
+function addMilestone(){
+ const title=$("mileTitle").value.trim();
+ const date=$("mileDate").value;
+
+ if(!title || !date){
+  alert("Enter a title and date.");
+  return;
+ }
+
+ data().milestones.unshift({
+  title,
+  date,
+  story:$("mileStory").value.trim()
+ });
+
+ saveDB();
+
+ $("mileTitle").value="";
+ $("mileDate").value="";
+ $("mileStory").value="";
+
+ renderMilestones();
+}
+
+function renderSurprises(){
+ const a=data().surprises;
+
+ $("surpriseList").innerHTML=a.length
+ ?a.map((x,i)=>`
+  <div class="item">
+   <b>${esc(x.title)}</b>
+   <p>${esc(x.text)}</p>
+   <button class="danger" onclick="removeItem('surprises',${i})">Delete</button>
+  </div>`).join("")
+ :'<div class="empty">No surprises saved yet.</div>';
+}
+
+function addSurprise(){
+ const title=$("surpriseTitle").value.trim();
+ const text=$("surpriseText").value.trim();
+
+ if(!title || !text){
+  alert("Add a title and note.");
+  return;
+ }
+
+ data().surprises.unshift({title,text});
+ saveDB();
+
+ $("surpriseTitle").value="";
+ $("surpriseText").value="";
+
+ renderSurprises();
+}
+
+function randomLittleNote(){
+ const notes=[
+  "You deserve kind words on ordinary days, too. ♡",
+  "Small moments can become favorite memories.",
+  "Take a moment to appreciate how far you have come.",
+  "A thoughtful message can brighten an ordinary day.",
+  "Remember to celebrate the little things."
+ ];
+
+ $("randomNote").textContent=notes[Math.floor(Math.random()*notes.length)];
+}
+
+function newReminder(){
+ randomLittleNote();
+ $("dailyReminder").textContent=$("randomNote").textContent;
+}
+
+function renderSongs(){
+ const a=data().songs;
+
+ $("songList").innerHTML=a.length
+ ?a.map((x,i)=>`
+  <div class="item">
+   <b>${esc(x.title)}</b> — ${esc(x.artist)}
+   <p><a href="${esc(x.url)}" target="_blank" rel="noopener">Open song link</a></p>
+   <button class="danger" onclick="removeItem('songs',${i})">Delete</button>
+  </div>`).join("")
+ :'<div class="empty">Add songs that remind you of good memories.</div>';
+}
+
+function addSong(){
+ const title=$("songTitle").value.trim();
+ const url=$("songUrl").value.trim();
+
+ try{
+  const parsed=new URL(url);
+  if(!title || !["http:","https:"].includes(parsed.protocol)) throw new Error();
+ }catch{
+  alert("Enter a song title and a valid website link.");
+  return;
+ }
+
+ data().songs.push({
+  title,
+  artist:$("songArtist").value.trim(),
+  url
+ });
+
+ saveDB();
+
+ $("songTitle").value="";
+ $("songArtist").value="";
+ $("songUrl").value="";
+
+ renderSongs();
+}
+
+function renderJar(){
+ $("jarList").innerHTML=data().jar.map((x,i)=>`
+  <div class="item">
+   ${esc(x)}
+   <button class="danger" onclick="removeItem('jar',${i})">Delete</button>
+  </div>`).join("") || '<div class="empty">Your jar is waiting for memories.</div>';
+}
+
+function addJarMemory(){
+ const value=$("jarText").value.trim();
+
+ if(!value){
+  alert("Write a memory first.");
+  return;
+ }
+
+ data().jar.unshift(value);
+ saveDB();
+
+ $("jarText").value="";
+ renderJar();
+}
+
+const questions=[
+ "What is one small thing that made you happy today?",
+ "What is a memory that always makes you smile?",
+ "What is something new you want to try together?",
+ "What is one thing you appreciate about your partner?",
+ "What place would you like to visit someday?"
+];
+
+function nextQuestion(){
+ const d=data();
+ d.question=(d.question+1)%questions.length;
+ $("dailyQuestion").textContent=questions[d.question];
+ saveDB();
+}
+
+function saveAnswer(){
+ data().answer=$("dailyAnswer").value;
+ saveDB();
+ $("answerStatus").textContent="Answer saved on this browser.";
+}
+
+const quizQs=[
+ "What is one thing that always makes you smile?",
+ "What is your favorite shared memory?",
+ "What is a place you would like to visit?",
+ "What helps you feel appreciated?"
+];
+
+function nextQuizQuestion(){
+ const d=data();
+ d.qi=(d.qi+1)%quizQs.length;
+ $("quizQuestion").textContent=quizQs[d.qi];
+ $("quizAnswer").value="";
+ $("quizStatus").textContent="";
+ saveDB();
+}
+
+function saveQuizAnswer(){
+ const value=$("quizAnswer").value.trim();
+
+ if(!value){
+  alert("Type an answer first.");
+  return;
+ }
+
+ data().quiz.push({
+  question:$("quizQuestion").textContent,
+  answer:value
+ });
+
+ saveDB();
+ $("quizStatus").textContent="Answer saved on this browser.";
+ $("quizAnswer").value="";
+}
+
+function saveSkyDate(){
+ const value=$("skyDate").value;
+
+ if(!value){
+  alert("Choose a date first.");
+  return;
+ }
+
+ data().skyDate=value;
+ saveDB();
+ $("skyMessage").textContent="Your sky date is saved: "+value;
+}
+
+function saveAnniversary(){
+ const value=$("startDate").value;
+
+ if(!value){
+  alert("Choose your relationship start date.");
+  return;
+ }
+
+ if(new Date(value+"T00:00:00")>new Date()){
+  alert("Choose a date that is not in the future.");
+  return;
+ }
+
+ data().anniversary=value;
+ saveDB();
+ updateAnniversary();
+}
+
+function updateAnniversary(){
+ const value=data().anniversary;
+
+ if(!value){
+  $("totalDays").textContent="0";
+  $("dashDays").textContent="0";
+  $("months").textContent="0";
+  $("years").textContent="0";
+  $("nextAnniversary").textContent="Set your relationship date to begin.";
+  return;
+ }
+
+ const start=new Date(value+"T00:00:00");
+ const now=new Date();
+ now.setHours(0,0,0,0);
+
+ const days=Math.floor((now-start)/86400000);
+
+ $("startDate").value=value;
+ $("totalDays").textContent=Math.max(0,days);
+ $("dashDays").textContent=Math.max(0,days);
+
+ let years=now.getFullYear()-start.getFullYear();
+ let months=now.getMonth()-start.getMonth();
+
+ if(now.getDate()<start.getDate()) months--;
+ if(months<0){years--;months+=12}
+
+ $("years").textContent=Math.max(0,years);
+ $("months").textContent=Math.max(0,years*12+months);
+
+ let next=new Date(now.getFullYear(),start.getMonth(),start.getDate());
+
+ if(next<=now) next.setFullYear(next.getFullYear()+1);
+
+ $("nextAnniversary").textContent=next.toLocaleDateString(undefined,{
+  year:"numeric",
+  month:"long",
+  day:"numeric"
+ });
+}
+
+function removeItem(key,index){
+ if(!confirm("Delete this item?")) return;
+
+ data()[key].splice(index,1);
+ saveDB();
+
+ const renderers={
+  letters:renderLetters,
+  memories:renderMemories,
+  events:renderEvents,
+  milestones:renderMilestones,
+  surprises:renderSurprises,
+  songs:renderSongs,
+  jar:renderJar
+ };
+
+ renderers[key]();
+}
+
+function saveProfile(){
+ const name=$("displayName").value.trim();
+
+ if(name) data().name=name;
+
+ const file=$("profilePhoto").files[0];
+
+ const finish=()=>{
+  saveDB();
+  renderAll();
+  alert("Profile saved on this browser.");
+ };
+
+ if(file){
+  if(file.size>1000000){
+   alert("Choose a photo smaller than 1 MB.");
+   return;
+  }
+
+  const reader=new FileReader();
+  reader.onload=()=>{
+   data().photo=reader.result;
+   finish();
+  };
+  reader.readAsDataURL(file);
+ }else{
+  finish();
+ }
+}
+
+function applyTheme(theme){
+ const themes={
+  ice:["#eaf6ff","#cce8fa","#83b9df","#416987","#39566e"],
+  lavender:["#f1edff","#ddd4fa","#aa98df","#67568f","#51476c"],
+  pink:["#fff0f5","#f9d8e5","#e6a9c4","#a45e7e","#70475b"],
+  dark:["#172b40","#263f58","#477da5","#c3e2f8","#e3f1fa"]
+ };
+
+ const colors=themes[theme]||themes.ice;
+
+ document.documentElement.style.setProperty("--ice",colors[0]);
+ document.documentElement.style.setProperty("--blue",colors[1]);
+ document.documentElement.style.setProperty("--accent",colors[2]);
+ document.documentElement.style.setProperty("--dark",colors[3]);
+ document.documentElement.style.setProperty("--text",colors[4]);
+
+ document.body.style.background=theme==="dark"?"#102235":"#f4faff";
+ document.body.style.color=colors[4];
+}
+
+function changeTheme(theme){
+ data().theme=theme;
+ saveDB();
+ applyTheme(theme);
+}
+
+function initMap(){
+ if(map || !window.L) return;
+
+ map=L.map("map").setView([12.8797,121.774],5);
+
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+  attribution:"&copy; OpenStreetMap contributors"
+ }).addTo(map);
+}
+
+function startLocation(){
+ if(!navigator.geolocation){
+  $("locationResult").textContent="Geolocation is not supported by this browser.";
+  return;
+ }
+
+ if(!window.isSecureContext){
+  $("locationResult").textContent="Location requires a secure HTTPS website.";
+  return;
+ }
+
+ initMap();
+
+ if(watchId!==null){
+  navigator.geolocation.clearWatch(watchId);
+ }
+
+ $("locationResult").textContent="Requesting location permission…";
+
+ watchId=navigator.geolocation.watchPosition(position=>{
+  const lat=position.coords.latitude;
+  const lng=position.coords.longitude;
+
+  if(marker){
+   marker.setLatLng([lat,lng]);
+  }else{
+   marker=L.marker([lat,lng]).addTo(map).bindPopup("Your current location");
+  }
+
+  map.setView([lat,lng],14);
+
+  $("locationResult").textContent="Your location is displayed on this device only. It is not being sent to a partner.";
+
+ },error=>{
+  $("locationResult").textContent="Could not get location: "+error.message;
+ },{
+  enableHighAccuracy:true,
+  maximumAge:10000
+ });
+}
+
+function stopLocation(){
+ if(watchId!==null){
+  navigator.geolocation.clearWatch(watchId);
+  watchId=null;
+ }
+
+ if($("locationResult")){
+  $("locationResult").textContent="Location access stopped.";
+ }
+}
+
+function createInvite(){
+ alert("Partner invitations need Supabase and a shared online database. This local demo cannot create a working invitation.");
+}
+
+function acceptInvite(){
+ alert("Partner connection needs Supabase. This demo cannot verify invitation codes.");
+}
+
+function disconnectPartner(){
+ alert("No online partner is connected in this local demo.");
+}
+
+function renderStart(){
+ if(currentUser && db.users[currentUser]){
+  login(currentUser);
+ }else{
+  authMode("login");
+ }
+}
+
+document.addEventListener("DOMContentLoaded",renderStart);
+</script>
+
+</body>
+</html>
