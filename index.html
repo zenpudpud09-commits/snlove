@@ -1,1 +1,1028 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SNLOVE | Together, Wherever</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --ice: #eaf6ff;
+  --blue: #cce8fa;
+  --accent: #83b9df;
+  --dark: #416987;
+  --text: #39566e;
+  --white: #ffffff;
+  --muted: #819caf;
+  --shadow: 0 8px 30px rgba(100,155,190,.10);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  background: #f4faff;
+  color: var(--text);
+}
+
+button, input, textarea { font: inherit; }
+
+button { cursor: pointer; }
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 245px;
+  background: white;
+  padding: 28px 18px;
+  border-right: 1px solid #e5f1f9;
+  position: fixed;
+  height: 100vh;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  color: #639cc3;
+  font-size: 29px;
+  text-align: center;
+  margin: 5px 0 35px;
+  letter-spacing: 2px;
+}
+
+.logo span { color: #a9d3ed; }
+
+.profile {
+  text-align: center;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #edf4f9;
+  margin-bottom: 20px;
+}
+
+.avatar {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#cceaff,#eff9ff);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  margin: auto auto 10px;
+}
+
+.profile strong { display: block; font-size: 14px; }
+.profile small { color: var(--muted); }
+
+.nav-label {
+  font-size: 10px;
+  color: #9cb2c3;
+  letter-spacing: 2px;
+  padding: 10px 12px;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  border: 0;
+  padding: 13px 14px;
+  background: transparent;
+  border-radius: 12px;
+  color: #71899e;
+  margin-bottom: 5px;
+  text-align: left;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.nav-btn:hover, .nav-btn.active {
+  background: #eaf6ff;
+  color: #4d8db9;
+}
+
+.nav-btn span { font-size: 18px; }
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.main {
+  margin-left: 245px;
+  width: calc(100% - 245px);
+  padding: 30px 4%;
+  max-width: 1600px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.topbar small { color: var(--muted); }
+
+.topbar h2 {
+  font-family: 'Playfair Display', serif;
+  margin: 5px 0;
+  color: var(--dark);
+}
+
+.top-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.top-pill {
+  background: white;
+  border: 1px solid #e4f0f8;
+  border-radius: 20px;
+  padding: 10px 14px;
+  font-size: 12px;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.hero {
+  background: linear-gradient(115deg,#d7edfc,#eff8ff,#e2f2fc);
+  border-radius: 23px;
+  padding: 38px;
+  min-height: 210px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.hero:after {
+  content: "♡";
+  position: absolute;
+  right: 45px;
+  top: -45px;
+  font-size: 210px;
+  color: rgba(255,255,255,.5);
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 33px;
+  color: #416d8e;
+  margin: 0 0 10px;
+}
+
+.hero p {
+  font-size: 13px;
+  color: #668ba5;
+  line-height: 1.7;
+  max-width: 390px;
+}
+
+.hero button, .primary {
+  background: #79afd5;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--dark);
+  margin: 28px 0 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+}
+
+.card {
+  background: white;
+  border-radius: 17px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid #edf5fa;
+}
+
+.stat-icon {
+  font-size: 25px;
+  margin-bottom: 13px;
+}
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  margin: 5px 0;
+  color: var(--dark);
+}
+
+.card p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.feature-card {
+  cursor: pointer;
+  transition: .2s;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: #b9ddf3;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dcebf5;
+  border-radius: 10px;
+  background: #fafdff;
+  outline: none;
+  color: var(--text);
+  margin: 8px 0 15px;
+}
+
+input:focus, textarea:focus {
+  border-color: #83b9df;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #66849c;
+}
+
+.secondary {
+  background: #eaf5fc;
+  border: 0;
+  padding: 11px 15px;
+  border-radius: 9px;
+  color: #5587aa;
+  font-size: 12px;
+}
+
+.letter {
+  background: #f5faff;
+  border: 1px solid #e2eff8;
+  border-radius: 13px;
+  padding: 17px;
+  margin-top: 12px;
+}
+
+.letter h4 {
+  margin: 0 0 8px;
+  font-family: 'Playfair Display',serif;
+}
+
+.letter p {
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.letter small { color: var(--muted); }
+
+.map-placeholder {
+  height: 310px;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 25% 35%,#c8e6f5 0 8%,transparent 9%),
+    radial-gradient(ellipse at 65% 65%,#b6dced 0 13%,transparent 14%),
+    linear-gradient(135deg,#e9f6fd,#d9edf9);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 1px solid #d9edf8;
+}
+
+.map-placeholder div {
+  background: rgba(255,255,255,.85);
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 270px;
+}
+
+.countdown {
+  background: linear-gradient(135deg,#dceffc,#eff8ff);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  margin: 15px 0;
+}
+
+.countdown strong {
+  display: block;
+  font-family: 'Playfair Display',serif;
+  font-size: 55px;
+  color: #5a94ba;
+}
+
+.countdown span { color: #7699b1; font-size: 13px; }
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+}
+
+.memory {
+  background: white;
+  padding: 15px;
+  border-radius: 13px;
+  border: 1px solid #e7f2fa;
+  overflow-wrap: anywhere;
+}
+
+.memory img {
+  width: 100%;
+  border-radius: 9px;
+  margin-bottom: 8px;
+}
+
+.memory p { font-size: 12px; }
+
+.empty {
+  text-align: center;
+  padding: 35px;
+  color: #91a9bb;
+  font-size: 13px;
+}
+
+.page-heading {
+  font-family: 'Playfair Display',serif;
+  font-size: 28px;
+  color: var(--dark);
+}
+
+.mobile-menu {
+  display: none;
+  border: 0;
+  background: white;
+  padding: 9px 13px;
+  border-radius: 10px;
+  color: var(--dark);
+}
+
+@media(max-width:1000px) {
+  .grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:700px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: .25s;
+    box-shadow: var(--shadow);
+  }
+
+  .sidebar.open { transform: translateX(0); }
+
+  .main {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px 15px;
+  }
+
+  .mobile-menu { display: block; }
+
+  .hero { padding: 25px; }
+  .hero h1 { font-size: 26px; }
+  .hero:after { right: 0; font-size: 130px; }
+
+  .two-columns { grid-template-columns: 1fr; }
+  .memory-grid { grid-template-columns: repeat(2,1fr); }
+  .top-pill { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+
+  <div class="logo">SN<span>♡</span>LOVE</div>
+
+  <div class="profile">
+    <div class="avatar">♡</div>
+    <strong id="profileName">Our Little World</strong>
+    <small>Made for two</small>
+  </div>
+
+  <div class="nav-label">MAIN MENU</div>
+
+  <button class="nav-btn active" data-page="dashboard">
+    <span>⌂</span> Dashboard
+  </button>
+
+  <button class="nav-btn" data-page="location">
+    <span>⌖</span> Location Tracker
+  </button>
+
+  <button class="nav-btn" data-page="letters">
+    <span>✉</span> Love Letters
+  </button>
+
+  <button class="nav-btn" data-page="anniversary">
+    <span>♡</span> Anniversary
+  </button>
+
+  <button class="nav-btn" data-page="memories">
+    <span>▧</span> Our Memories
+  </button>
+
+  <div class="sidebar-bottom">
+    <div class="nav-label">PREFERENCES</div>
+    <button class="nav-btn" data-page="settings">
+      <span>⚙</span> Settings
+    </button>
+  </div>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+  <div>
+    <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+    <small>YOUR PRIVATE LITTLE WORLD</small>
+    <h2 id="pageTitle">Dashboard</h2>
+  </div>
+
+  <div class="top-actions">
+    <div class="top-pill">♡ Just for two</div>
+    <div class="avatar" style="width:40px;height:40px;font-size:20px">♡</div>
+  </div>
+</header>
+
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+
+  <div class="hero">
+    <h1>Welcome to SNLOVE ♡</h1>
+    <p>A little place for the two of you. Stay connected, share your moments and celebrate every day together.</p>
+    <button onclick="showPage('letters')">Write a love letter ♡</button>
+  </div>
+
+  <h3 class="section-title">Your Little World</h3>
+
+  <div class="grid">
+
+    <div class="card feature-card" onclick="showPage('location')">
+      <div class="stat-icon">🌍</div>
+      <h3>Location</h3>
+      <p>See your shared locations on the world map.</p>
+    </div>
+
+    <div class="card feature-card" onclick="showPage('letters')">
+      <div class="stat-icon">💌</div>
+      <h3>Love Letters</h3>
+      <p>Write and keep your special letters.</p>
+    </div>
+
+    <div class="card feature-card" onclick="showPage('anniversary')">
+      <div class="stat-icon">🩵</div>
+      <h3>Anniversary</h3>
+      <p>Count every beautiful day together.</p>
+    </div>
+
+    <div class="card feature-card" onclick="showPage('memories')">
+      <div class="stat-icon">📸</div>
+      <h3>Memories</h3>
+      <p>Keep your favorite moments in one place.</p>
+    </div>
+
+  </div>
+
+  <div class="two-columns">
+
+    <div class="card">
+      <h3>Our Anniversary ♡</h3>
+      <p>Every day is another beautiful memory.</p>
+      <div class="countdown">
+        <strong id="dashDays">0</strong>
+        <span>days together</span>
+      </div>
+      <button class="secondary" onclick="showPage('anniversary')">View Anniversary</button>
+    </div>
+
+    <div class="card">
+      <h3>Our Little Reminder</h3>
+      <p>Distance means so little when someone means so much.</p>
+      <div style="font-size:45px;text-align:center;padding:20px">♡</div>
+      <p style="text-align:center">Together, wherever.</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- LOCATION -->
+
+<section class="page" id="location">
+
+  <h2 class="page-heading">Our Location 🌍</h2>
+  <p>Even when you're far apart, you can share a little piece of where you are.</p>
+
+  <div class="map-placeholder">
+    <div>
+      <div style="font-size:45px">🌎</div>
+      <h3>Our World Map</h3>
+      <p>Partner location sharing will be connected in a future version.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Your Location</h3>
+    <p>Allow your browser to access your location if you want to test location detection.</p>
+    <button class="primary" onclick="getLocation()">Enable My Location</button>
+    <p id="locationResult">Location sharing is currently off.</p>
+    <button class="secondary" onclick="stopLocation()">Stop Location Access</button>
+  </div>
+
+  <div class="card" style="margin-top:15px">
+    <h3>Partner Connection</h3>
+    <p>Your partner's live location will appear here after we connect both accounts and enable mutual location sharing.</p>
+    <span style="color:#91a9bb;font-size:12px">Not connected yet</span>
+  </div>
+
+</section>
+
+
+<!-- LOVE LETTERS -->
+
+<section class="page" id="letters">
+
+  <h2 class="page-heading">Love Letters 💌</h2>
+  <p>Some feelings deserve to be written down.</p>
+
+  <div class="card">
+    <h3>Write a Letter ♡</h3>
+
+    <label>Letter Title</label>
+    <input id="letterTitle" placeholder="A letter for you...">
+
+    <label>To</label>
+    <input id="letterTo" placeholder="Your partner's name">
+
+    <label>Your Letter</label>
+    <textarea id="letterContent" placeholder="Write everything you want them to know..."></textarea>
+
+    <button class="primary" onclick="saveLetter()">Save My Letter ♡</button>
+  </div>
+
+  <h3 class="section-title">Our Letters</h3>
+  <div id="letterList">
+    <div class="empty">No letters yet. Write your first one! ♡</div>
+  </div>
+
+</section>
+
+
+<!-- ANNIVERSARY -->
+
+<section class="page" id="anniversary">
+
+  <h2 class="page-heading">Our Anniversary ♡</h2>
+  <p>Every second, every minute, every day matters.</p>
+
+  <div class="card">
+    <h3>Our Special Date</h3>
+    <label>Relationship Start Date</label>
+    <input type="date" id="startDate">
+    <button class="primary" onclick="saveAnniversary()">Save Anniversary</button>
+  </div>
+
+  <div class="countdown">
+    <span>WE HAVE BEEN TOGETHER FOR</span>
+    <strong id="totalDays">0</strong>
+    <span>beautiful days ♡</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3 id="months">0</h3>
+      <p>Months together</p>
+    </div>
+    <div class="card">
+      <h3 id="years">0</h3>
+      <p>Years together</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Next Anniversary</h3>
+    <p id="nextAnniversary">Set your relationship date to begin.</p>
+  </div>
+
+</section>
+
+
+<!-- MEMORIES -->
+
+<section class="page" id="memories">
+
+  <h2 class="page-heading">Our Memories 📸</h2>
+  <p>Little moments that mean everything.</p>
+
+  <div class="card">
+    <h3>Add a Memory</h3>
+
+    <label>Memory Title</label>
+    <input id="memoryTitle" placeholder="Our first picture...">
+
+    <label>Memory Description</label>
+    <textarea id="memoryDescription" placeholder="Tell your story..."></textarea>
+
+    <label>Choose a Picture</label>
+    <input type="file" id="memoryImage" accept="image/*">
+
+    <button class="primary" onclick="addMemory()">Save Memory ♡</button>
+    <p style="font-size:11px">Image previews are temporary in this first version.</p>
+  </div>
+
+  <h3 class="section-title">Our Gallery</h3>
+  <div class="memory-grid" id="memoryList">
+    <div class="empty">Your memories will appear here. ♡</div>
+  </div>
+
+</section>
+
+
+<!-- SETTINGS -->
+
+<section class="page" id="settings">
+
+  <h2 class="page-heading">Settings ⚙</h2>
+  <p>Customize your little world.</p>
+
+  <div class="card">
+    <h3>Couple Profile</h3>
+
+    <label>Couple Display Name</label>
+    <input id="coupleName" placeholder="Our Little World">
+
+    <button class="primary" onclick="saveProfile()">Save Profile</button>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>About SNLOVE</h3>
+    <p>SNLOVE is a private website concept designed for couples everywhere.</p>
+    <p>Version 1.0 — Ice Blue Edition 🩵</p>
+  </div>
+
+</section>
+
+</main>
+</div>
+
+
+<script>
+
+// NAVIGATION
+
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.remove('active');
+  });
+
+  document.getElementById(page).classList.add('active');
+
+  const button = document.querySelector(`[data-page="${page}"]`);
+  if(button) button.classList.add('active');
+
+  const titles = {
+    dashboard: 'Dashboard',
+    location: 'Location Tracker',
+    letters: 'Love Letters',
+    anniversary: 'Anniversary',
+    memories: 'Our Memories',
+    settings: 'Settings'
+  };
+
+  document.getElementById('pageTitle').textContent = titles[page];
+
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+document.querySelectorAll('.nav-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    showPage(button.dataset.page);
+  });
+});
+
+function toggleMenu() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+
+// PROFILE
+
+function saveProfile() {
+  const name = document.getElementById('coupleName').value.trim();
+
+  if(!name) {
+    alert('Please enter a couple name.');
+    return;
+  }
+
+  localStorage.setItem('snlove_profile', name);
+  loadProfile();
+  alert('Profile saved!');
+}
+
+function loadProfile() {
+  const name = localStorage.getItem('snlove_profile');
+
+  if(name) {
+    document.getElementById('profileName').textContent = name;
+    document.getElementById('coupleName').value = name;
+  }
+}
+
+
+// LOVE LETTERS
+
+function getLetters() {
+  return JSON.parse(localStorage.getItem('snlove_letters') || '[]');
+}
+
+function saveLetter() {
+  const title = document.getElementById('letterTitle').value.trim();
+  const to = document.getElementById('letterTo').value.trim();
+  const content = document.getElementById('letterContent').value.trim();
+
+  if(!title || !to || !content) {
+    alert('Please complete all the letter fields.');
+    return;
+  }
+
+  const letters = getLetters();
+
+  letters.unshift({
+    id: Date.now(),
+    title,
+    to,
+    content,
+    date: new Date().toLocaleDateString()
+  });
+
+  localStorage.setItem('snlove_letters', JSON.stringify(letters));
+
+  document.getElementById('letterTitle').value = '';
+  document.getElementById('letterTo').value = '';
+  document.getElementById('letterContent').value = '';
+
+  renderLetters();
+  alert('Your letter has been saved! ♡');
+}
+
+function deleteLetter(id) {
+  const letters = getLetters().filter(l => l.id !== id);
+  localStorage.setItem('snlove_letters', JSON.stringify(letters));
+  renderLetters();
+}
+
+function renderLetters() {
+  const list = document.getElementById('letterList');
+  const letters = getLetters();
+
+  if(!letters.length) {
+    list.innerHTML = '<div class="empty">No letters yet. Write your first one! ♡</div>';
+    return;
+  }
+
+  list.innerHTML = letters.map(l => `
+    <div class="letter">
+      <h4>💌 ${escapeHTML(l.title)}</h4>
+      <small>To: ${escapeHTML(l.to)} · ${escapeHTML(l.date)}</small>
+      <p>${escapeHTML(l.content)}</p>
+      <button class="secondary" onclick="deleteLetter(${l.id})">Delete</button>
+    </div>
+  `).join('');
+}
+
+
+// ANNIVERSARY
+
+function saveAnniversary() {
+  const date = document.getElementById('startDate').value;
+
+  if(!date) {
+    alert('Please select your anniversary date.');
+    return;
+  }
+
+  if(new Date(date + 'T00:00:00') > new Date()) {
+    alert('Please select a date that is not in the future.');
+    return;
+  }
+
+  localStorage.setItem('snlove_anniversary', date);
+  updateAnniversary();
+  alert('Anniversary saved! ♡');
+}
+
+function updateAnniversary() {
+  const saved = localStorage.getItem('snlove_anniversary');
+
+  if(!saved) return;
+
+  document.getElementById('startDate').value = saved;
+
+  const start = new Date(saved + 'T00:00:00');
+  const now = new Date();
+
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+  let days = Math.floor((today - start) / 86400000);
+
+  if(days < 0) return;
+
+  document.getElementById('totalDays').textContent =
+    days.toLocaleString();
+
+  document.getElementById('dashDays').textContent =
+    days.toLocaleString();
+
+  let years = now.getFullYear() - start.getFullYear();
+  let months = now.getMonth() - start.getMonth();
+
+  if(now.getDate() < start.getDate()) months--;
+
+  if(months < 0) {
+    years--;
+    months += 12;
+  }
+
+  document.getElementById('years').textContent = years;
+  document.getElementById('months').textContent = years * 12 + months;
+
+  let next = new Date(
+    now.getFullYear(),
+    start.getMonth(),
+    start.getDate()
+  );
+
+  if(next <= today) {
+    next.setFullYear(now.getFullYear() + 1);
+  }
+
+  const remaining = Math.ceil((next - today) / 86400000);
+
+  document.getElementById('nextAnniversary').textContent =
+    remaining === 0 ? 'Your anniversary is today! ♡' :
+    remaining + ' days until your next yearly anniversary! ♡';
+}
+
+
+// LOCATION
+
+let locationWatch = null;
+
+function getLocation() {
+  const result = document.getElementById('locationResult');
+
+  if(!navigator.geolocation) {
+    result.textContent = 'Your browser does not support location access.';
+    return;
+  }
+
+  result.textContent = 'Requesting location permission...';
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      result.textContent =
+        'Your device location: ' +
+        lat.toFixed(5) + ', ' + lon.toFixed(5);
+    },
+    error => {
+      result.textContent = 'Location unavailable. Please check browser permissions.';
+    },
+    { enableHighAccuracy: true, timeout: 15000 }
+  );
+}
+
+function stopLocation() {
+  if(locationWatch !== null) {
+    navigator.geolocation.clearWatch(locationWatch);
+    locationWatch = null;
+  }
+
+  document.getElementById('locationResult').textContent =
+    'Location access stopped.';
+
+}
+
+
+// MEMORIES
+
+function addMemory() {
+  const title = document.getElementById('memoryTitle').value.trim();
+  const description = document.getElementById('memoryDescription').value.trim();
+  const file = document.getElementById('memoryImage').files[0];
+
+  if(!title || !description) {
+    alert('Please add a title and description.');
+    return;
+  }
+
+  if(file && !file.type.startsWith('image/')) {
+    alert('Please select an image.');
+    return;
+  }
+
+  const memory = document.createElement('div');
+  memory.className = 'memory';
+
+  if(file) {
+    const image = document.createElement('img');
+    image.src = URL.createObjectURL(file);
+    image.alt = 'Memory picture';
+    memory.appendChild(image);
+  }
+
+  const heading = document.createElement('h4');
+  heading.textContent = '♡ ' + title;
+
+  const paragraph = document.createElement('p');
+  paragraph.textContent = description;
+
+  memory.appendChild(heading);
+  memory.appendChild(paragraph);
+
+  const list = document.getElementById('memoryList');
+
+  const empty = list.querySelector('.empty');
+  if(empty) empty.remove();
+
+  list.prepend(memory);
+
+  document.getElementById('memoryTitle').value = '';
+  document.getElementById('memoryDescription').value = '';
+  document.getElementById('memoryImage').value = '';
+}
+
+
+// SECURITY HELPER
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+}
+
+
+// INITIALIZE
+
+loadProfile();
+renderLetters();
+updateAnniversary();
+
+</script>
+
+</body>
+</html>
+
