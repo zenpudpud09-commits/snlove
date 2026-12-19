@@ -1,1027 +1,531 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SNLOVE | Together, Wherever</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SNLOVE ♡ Our Little Universe</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
-
-:root {
-  --ice: #eaf6ff;
-  --blue: #cce8fa;
-  --accent: #83b9df;
-  --dark: #416987;
-  --text: #39566e;
-  --white: #ffffff;
-  --muted: #819caf;
-  --shadow: 0 8px 30px rgba(100,155,190,.10);
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: 'DM Sans', sans-serif;
-  background: #f4faff;
-  color: var(--text);
-}
-
-button, input, textarea { font: inherit; }
-
-button { cursor: pointer; }
-
-.layout {
-  display: flex;
-  min-height: 100vh;
-}
-
-.sidebar {
-  width: 245px;
-  background: white;
-  padding: 28px 18px;
-  border-right: 1px solid #e5f1f9;
-  position: fixed;
-  height: 100vh;
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-}
-
-.logo {
-  font-family: 'Playfair Display', serif;
-  color: #639cc3;
-  font-size: 29px;
-  text-align: center;
-  margin: 5px 0 35px;
-  letter-spacing: 2px;
-}
-
-.logo span { color: #a9d3ed; }
-
-.profile {
-  text-align: center;
-  padding-bottom: 25px;
-  border-bottom: 1px solid #edf4f9;
-  margin-bottom: 20px;
-}
-
-.avatar {
-  width: 65px;
-  height: 65px;
-  border-radius: 50%;
-  background: linear-gradient(135deg,#cceaff,#eff9ff);
-  display: grid;
-  place-items: center;
-  font-size: 28px;
-  margin: auto auto 10px;
-}
-
-.profile strong { display: block; font-size: 14px; }
-.profile small { color: var(--muted); }
-
-.nav-label {
-  font-size: 10px;
-  color: #9cb2c3;
-  letter-spacing: 2px;
-  padding: 10px 12px;
-}
-
-.nav-btn {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  width: 100%;
-  border: 0;
-  padding: 13px 14px;
-  background: transparent;
-  border-radius: 12px;
-  color: #71899e;
-  margin-bottom: 5px;
-  text-align: left;
-  font-size: 13px;
-  transition: .2s;
-}
-
-.nav-btn:hover, .nav-btn.active {
-  background: #eaf6ff;
-  color: #4d8db9;
-}
-
-.nav-btn span { font-size: 18px; }
-
-.sidebar-bottom {
-  margin-top: auto;
-}
-
-.main {
-  margin-left: 245px;
-  width: calc(100% - 245px);
-  padding: 30px 4%;
-  max-width: 1600px;
-}
-
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 30px;
-}
-
-.topbar small { color: var(--muted); }
-
-.topbar h2 {
-  font-family: 'Playfair Display', serif;
-  margin: 5px 0;
-  color: var(--dark);
-}
-
-.top-actions {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.top-pill {
-  background: white;
-  border: 1px solid #e4f0f8;
-  border-radius: 20px;
-  padding: 10px 14px;
-  font-size: 12px;
-}
-
-.page { display: none; }
-.page.active { display: block; }
-
-.hero {
-  background: linear-gradient(115deg,#d7edfc,#eff8ff,#e2f2fc);
-  border-radius: 23px;
-  padding: 38px;
-  min-height: 210px;
-  position: relative;
-  overflow: hidden;
-  margin-bottom: 25px;
-}
-
-.hero:after {
-  content: "♡";
-  position: absolute;
-  right: 45px;
-  top: -45px;
-  font-size: 210px;
-  color: rgba(255,255,255,.5);
-}
-
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: 33px;
-  color: #416d8e;
-  margin: 0 0 10px;
-}
-
-.hero p {
-  font-size: 13px;
-  color: #668ba5;
-  line-height: 1.7;
-  max-width: 390px;
-}
-
-.hero button, .primary {
-  background: #79afd5;
-  color: white;
-  border: 0;
-  border-radius: 10px;
-  padding: 12px 18px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.section-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 22px;
-  color: var(--dark);
-  margin: 28px 0 16px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 15px;
-}
-
-.card {
-  background: white;
-  border-radius: 17px;
-  padding: 20px;
-  box-shadow: var(--shadow);
-  border: 1px solid #edf5fa;
-}
-
-.stat-icon {
-  font-size: 25px;
-  margin-bottom: 13px;
-}
-
-.card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 18px;
-  margin: 5px 0;
-  color: var(--dark);
-}
-
-.card p {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-.feature-card {
-  cursor: pointer;
-  transition: .2s;
-}
-
-.feature-card:hover {
-  transform: translateY(-4px);
-  border-color: #b9ddf3;
-}
-
-.two-columns {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 18px;
-  margin-top: 20px;
-}
-
-input, textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #dcebf5;
-  border-radius: 10px;
-  background: #fafdff;
-  outline: none;
-  color: var(--text);
-  margin: 8px 0 15px;
-}
-
-input:focus, textarea:focus {
-  border-color: #83b9df;
-}
-
-textarea {
-  min-height: 120px;
-  resize: vertical;
-}
-
-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: #66849c;
-}
-
-.secondary {
-  background: #eaf5fc;
-  border: 0;
-  padding: 11px 15px;
-  border-radius: 9px;
-  color: #5587aa;
-  font-size: 12px;
-}
-
-.letter {
-  background: #f5faff;
-  border: 1px solid #e2eff8;
-  border-radius: 13px;
-  padding: 17px;
-  margin-top: 12px;
-}
-
-.letter h4 {
-  margin: 0 0 8px;
-  font-family: 'Playfair Display',serif;
-}
-
-.letter p {
-  font-size: 13px;
-  line-height: 1.7;
-  white-space: pre-wrap;
-}
-
-.letter small { color: var(--muted); }
-
-.map-placeholder {
-  height: 310px;
-  border-radius: 16px;
-  background:
-    radial-gradient(ellipse at 25% 35%,#c8e6f5 0 8%,transparent 9%),
-    radial-gradient(ellipse at 65% 65%,#b6dced 0 13%,transparent 14%),
-    linear-gradient(135deg,#e9f6fd,#d9edf9);
-  display: grid;
-  place-items: center;
-  text-align: center;
-  border: 1px solid #d9edf8;
-}
-
-.map-placeholder div {
-  background: rgba(255,255,255,.85);
-  padding: 25px;
-  border-radius: 15px;
-  max-width: 270px;
-}
-
-.countdown {
-  background: linear-gradient(135deg,#dceffc,#eff8ff);
-  border-radius: 20px;
-  padding: 30px;
-  text-align: center;
-  margin: 15px 0;
-}
-
-.countdown strong {
-  display: block;
-  font-family: 'Playfair Display',serif;
-  font-size: 55px;
-  color: #5a94ba;
-}
-
-.countdown span { color: #7699b1; font-size: 13px; }
-
-.memory-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 12px;
-}
-
-.memory {
-  background: white;
-  padding: 15px;
-  border-radius: 13px;
-  border: 1px solid #e7f2fa;
-  overflow-wrap: anywhere;
-}
-
-.memory img {
-  width: 100%;
-  border-radius: 9px;
-  margin-bottom: 8px;
-}
-
-.memory p { font-size: 12px; }
-
-.empty {
-  text-align: center;
-  padding: 35px;
-  color: #91a9bb;
-  font-size: 13px;
-}
-
-.page-heading {
-  font-family: 'Playfair Display',serif;
-  font-size: 28px;
-  color: var(--dark);
-}
-
-.mobile-menu {
-  display: none;
-  border: 0;
-  background: white;
-  padding: 9px 13px;
-  border-radius: 10px;
-  color: var(--dark);
-}
-
-@media(max-width:1000px) {
-  .grid { grid-template-columns: repeat(2,1fr); }
-}
-
-@media(max-width:700px) {
-  .sidebar {
-    transform: translateX(-100%);
-    transition: .25s;
-    box-shadow: var(--shadow);
-  }
-
-  .sidebar.open { transform: translateX(0); }
-
-  .main {
-    margin-left: 0;
-    width: 100%;
-    padding: 20px 15px;
-  }
-
-  .mobile-menu { display: block; }
-
-  .hero { padding: 25px; }
-  .hero h1 { font-size: 26px; }
-  .hero:after { right: 0; font-size: 130px; }
-
-  .two-columns { grid-template-columns: 1fr; }
-  .memory-grid { grid-template-columns: repeat(2,1fr); }
-  .top-pill { display: none; }
-}
+:root{--bg:#f3faff;--card:#fff;--blue:#dff2fc;--primary:#5599bb;--text:#28495a;--muted:#829ba8;--line:#dfedf4;--shadow:0 8px 25px #6197b51c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+body.lavender{--bg:#f8f4ff;--blue:#eee5ff;--primary:#987bc4;--line:#e8def5}
+body.pink{--bg:#fff5f8;--blue:#ffe5ed;--primary:#ce829d;--line:#f4dce5}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+h1,h2,h3{font-family:'Playfair Display',serif}
+button{border:0}
+.btn{background:var(--primary);color:white;padding:11px 16px;border-radius:12px;font-weight:700}
+.btn.light{background:var(--blue);color:var(--text)}
+.btn.outline{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.danger{background:#fff0f0;color:#bd5555}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--text);outline:none}
+textarea{min-height:100px;resize:vertical}
+label{font-size:12px;font-weight:700;color:var(--muted);display:block;margin:12px 0 6px}
+.auth{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#e2f4fc,#f9fcff)}
+.authbox{width:min(420px,100%);padding:32px;background:white;border-radius:25px;box-shadow:var(--shadow)}
+.logo{text-align:center;font:700 36px 'Playfair Display';color:var(--primary)}
+.subtitle{text-align:center;color:var(--muted);margin:5px 0 25px}
+.authbox .btn{width:100%;margin-top:14px}
+.authswitch{text-align:center;margin-top:18px;font-size:13px;color:var(--muted)}
+.authswitch a{color:var(--primary);font-weight:700;cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:235px;position:fixed;inset:0 auto 0 0;background:white;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;z-index:5}
+.brand{font:700 27px 'Playfair Display';color:var(--primary);padding:8px 12px 25px}
+.brand small{display:block;font:12px 'DM Sans';color:var(--muted)}
+nav{display:grid;gap:5px}
+nav button{background:transparent;color:var(--muted);text-align:left;padding:12px;border-radius:11px;font-weight:600}
+nav button.active,nav button:hover{background:var(--blue);color:var(--text)}
+nav button span{display:inline-block;width:28px}
+.main{margin-left:235px;width:calc(100% - 235px);padding:27px clamp(15px,4vw,50px);max-width:1550px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:24px}
+header h1{font-size:28px;margin:0}
+header p{font-size:13px;color:var(--muted);margin:5px 0}
+.pill{background:white;border:1px solid var(--line);padding:9px 13px;border-radius:30px;font-size:12px}
+.view{display:none}.view.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 12px}
+.hero{padding:28px;background:linear-gradient(120deg,var(--blue),#fff);border-radius:20px;margin-bottom:16px}
+.hero h2{margin:0 0 8px}
+.hero p{color:var(--muted)}
+.big{font:700 40px 'Playfair Display';color:var(--primary)}
+.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:17px}
+.stat strong{display:block;font:700 25px 'Playfair Display';margin:8px 0}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item small{color:var(--muted)}
+.empty{background:var(--bg);padding:22px;text-align:center;color:var(--muted);border-radius:12px}
+#map{height:360px;border-radius:14px;z-index:1}
+.notice{background:#fff8e8;color:#806b3c;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;margin:12px 0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.photo{border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.photo img{width:100%;height:140px;object-fit:cover}
+.photo div{padding:10px}
+.photo small{color:var(--muted)}
+.photo button{margin-top:8px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+#slideshow{width:100%;max-height:440px;object-fit:contain;border-radius:15px;background:var(--bg)}
+.foot{margin-top:30px;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:850px){.sidebar{width:66px;padding:15px 7px}.brand{font-size:0;padding:8px}.brand small,nav .navtext{display:none}nav button{text-align:center;padding:13px 4px}nav button span{width:auto}.main{margin-left:66px;width:calc(100% - 66px);padding:18px 12px}.stats{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}}
+@media(max-width:480px){header h1{font-size:22px}.card{padding:14px}.big{font-size:32px}}
 </style>
 </head>
-
 <body>
 
-<div class="layout">
+<section id="auth" class="auth">
+<div class="authbox">
+<div class="logo">SNLOVE ♡</div>
+<p class="subtitle">Your own little universe.</p>
 
-<aside class="sidebar" id="sidebar">
+<form id="loginForm">
+<label>Email</label><input id="loginEmail" type="email" required placeholder="Email address">
+<label>Password</label><input id="loginPassword" type="password" required placeholder="Password">
+<button class="btn">Log in</button>
+<p class="authswitch">Forgot password? <a id="forgot">Reset demo account</a></p>
+</form>
 
-  <div class="logo">SN<span>♡</span>LOVE</div>
+<form id="signupForm" class="hidden">
+<label>Your name</label><input id="signupName" required placeholder="Your name">
+<label>Email</label><input id="signupEmail" type="email" required placeholder="Email address">
+<label>Password</label><input id="signupPassword" type="password" minlength="6" required placeholder="At least 6 characters">
+<button class="btn">Create account</button>
+</form>
 
-  <div class="profile">
-    <div class="avatar">♡</div>
-    <strong id="profileName">Our Little World</strong>
-    <small>Made for two</small>
-  </div>
+<p class="authswitch"><span id="switchText">Don't have an account?</span> <a id="switchAuth">Sign up</a></p>
+<p class="muted">Demo account only. Do not enter a real password. Real authentication requires Supabase.</p>
+</div>
+</section>
 
-  <div class="nav-label">MAIN MENU</div>
-
-  <button class="nav-btn active" data-page="dashboard">
-    <span>⌂</span> Dashboard
-  </button>
-
-  <button class="nav-btn" data-page="location">
-    <span>⌖</span> Location Tracker
-  </button>
-
-  <button class="nav-btn" data-page="letters">
-    <span>✉</span> Love Letters
-  </button>
-
-  <button class="nav-btn" data-page="anniversary">
-    <span>♡</span> Anniversary
-  </button>
-
-  <button class="nav-btn" data-page="memories">
-    <span>▧</span> Our Memories
-  </button>
-
-  <div class="sidebar-bottom">
-    <div class="nav-label">PREFERENCES</div>
-    <button class="nav-btn" data-page="settings">
-      <span>⚙</span> Settings
-    </button>
-  </div>
-
+<div id="app" class="layout hidden">
+<aside class="sidebar">
+<div class="brand">SNLOVE ♡<small>our little universe</small></div>
+<nav>
+<button class="active" data-page="dashboard"><span>⌂</span><i class="navtext">Dashboard</i></button>
+<button data-page="location"><span>⌖</span><i class="navtext">Location tracker</i></button>
+<button data-page="letters"><span>✉</span><i class="navtext">Love letters</i></button>
+<button data-page="anniversary"><span>♡</span><i class="navtext">Anniversary</i></button>
+<button data-page="memories"><span>▧</span><i class="navtext">Memories</i></button>
+<button data-page="calendar"><span>▦</span><i class="navtext">Calendar</i></button>
+<button data-page="questions"><span>❔</span><i class="navtext">Daily questions</i></button>
+<button data-page="milestones"><span>✦</span><i class="navtext">Milestones</i></button>
+<button data-page="notes"><span>♡</span><i class="navtext">Love notes</i></button>
+<button data-page="slideshow"><span>▣</span><i class="navtext">Slideshow</i></button>
+<button data-page="notifications"><span>♧</span><i class="navtext">Notifications</i></button>
+<button data-page="settings"><span>⚙</span><i class="navtext">Settings</i></button>
+</nav>
 </aside>
 
 <main class="main">
-
-<header class="topbar">
-  <div>
-    <button class="mobile-menu" onclick="toggleMenu()">☰</button>
-    <small>YOUR PRIVATE LITTLE WORLD</small>
-    <h2 id="pageTitle">Dashboard</h2>
-  </div>
-
-  <div class="top-actions">
-    <div class="top-pill">♡ Just for two</div>
-    <div class="avatar" style="width:40px;height:40px;font-size:20px">♡</div>
-  </div>
+<header>
+<div><h1 id="pageTitle">Our little universe</h1><p>A space for your favorite memories.</p></div>
+<div class="pill" id="userPill">♡ Hello</div>
 </header>
 
-
-<!-- DASHBOARD -->
-
-<section class="page active" id="dashboard">
-
-  <div class="hero">
-    <h1>Welcome to SNLOVE ♡</h1>
-    <p>A little place for the two of you. Stay connected, share your moments and celebrate every day together.</p>
-    <button onclick="showPage('letters')">Write a love letter ♡</button>
-  </div>
-
-  <h3 class="section-title">Your Little World</h3>
-
-  <div class="grid">
-
-    <div class="card feature-card" onclick="showPage('location')">
-      <div class="stat-icon">🌍</div>
-      <h3>Location</h3>
-      <p>See your shared locations on the world map.</p>
-    </div>
-
-    <div class="card feature-card" onclick="showPage('letters')">
-      <div class="stat-icon">💌</div>
-      <h3>Love Letters</h3>
-      <p>Write and keep your special letters.</p>
-    </div>
-
-    <div class="card feature-card" onclick="showPage('anniversary')">
-      <div class="stat-icon">🩵</div>
-      <h3>Anniversary</h3>
-      <p>Count every beautiful day together.</p>
-    </div>
-
-    <div class="card feature-card" onclick="showPage('memories')">
-      <div class="stat-icon">📸</div>
-      <h3>Memories</h3>
-      <p>Keep your favorite moments in one place.</p>
-    </div>
-
-  </div>
-
-  <div class="two-columns">
-
-    <div class="card">
-      <h3>Our Anniversary ♡</h3>
-      <p>Every day is another beautiful memory.</p>
-      <div class="countdown">
-        <strong id="dashDays">0</strong>
-        <span>days together</span>
-      </div>
-      <button class="secondary" onclick="showPage('anniversary')">View Anniversary</button>
-    </div>
-
-    <div class="card">
-      <h3>Our Little Reminder</h3>
-      <p>Distance means so little when someone means so much.</p>
-      <div style="font-size:45px;text-align:center;padding:20px">♡</div>
-      <p style="text-align:center">Together, wherever.</p>
-    </div>
-
-  </div>
-
+<section id="dashboard" class="view active">
+<div class="hero">
+<h2>Two hearts, one little universe.</h2>
+<p>Every day is another page in your story.</p>
+<div class="big" id="dashDays">♡</div><div class="muted">days together</div>
+</div>
+<div class="stats">
+<div class="stat">✉️<strong id="statLetters">0</strong><small class="muted">Letters</small></div>
+<div class="stat">📷<strong id="statMemories">0</strong><small class="muted">Memories</small></div>
+<div class="stat">📅<strong id="statEvents">0</strong><small class="muted">Special dates</small></div>
+<div class="stat">♡<strong id="statMilestones">0</strong><small class="muted">Milestones</small></div>
+</div>
+<div class="columns">
+<div class="card"><h3>Today's little question</h3><p id="dashQuestion" class="muted"></p><button class="btn light" onclick="go('questions')">Answer question</button></div>
+<div class="card"><h3>Next anniversary</h3><p id="dashAnniversary" class="muted">Set your date in Anniversary.</p></div>
+</div>
+<div class="card"><h3>Quick actions</h3><div class="actions">
+<button class="btn" onclick="go('letters')">Write a letter</button>
+<button class="btn light" onclick="go('memories')">Add memory</button>
+<button class="btn light" onclick="go('calendar')">Add special date</button>
+</div></div>
 </section>
 
-
-<!-- LOCATION -->
-
-<section class="page" id="location">
-
-  <h2 class="page-heading">Our Location 🌍</h2>
-  <p>Even when you're far apart, you can share a little piece of where you are.</p>
-
-  <div class="map-placeholder">
-    <div>
-      <div style="font-size:45px">🌎</div>
-      <h3>Our World Map</h3>
-      <p>Partner location sharing will be connected in a future version.</p>
-    </div>
-  </div>
-
-  <div class="card" style="margin-top:18px">
-    <h3>Your Location</h3>
-    <p>Allow your browser to access your location if you want to test location detection.</p>
-    <button class="primary" onclick="getLocation()">Enable My Location</button>
-    <p id="locationResult">Location sharing is currently off.</p>
-    <button class="secondary" onclick="stopLocation()">Stop Location Access</button>
-  </div>
-
-  <div class="card" style="margin-top:15px">
-    <h3>Partner Connection</h3>
-    <p>Your partner's live location will appear here after we connect both accounts and enable mutual location sharing.</p>
-    <span style="color:#91a9bb;font-size:12px">Not connected yet</span>
-  </div>
-
+<section id="location" class="view">
+<div class="card">
+<h3>Our location map</h3>
+<div class="notice">Location sharing is private and optional. This demo only displays your location on this device. It does not send your coordinates to another person.</div>
+<div class="actions"><button class="btn" id="startLocation">Show my location</button><button class="btn light" id="stopLocation">Stop sharing</button></div>
+<p id="locationStatus" class="muted">Location is off.</p>
+<div id="map"></div>
+</div>
 </section>
 
-
-<!-- LOVE LETTERS -->
-
-<section class="page" id="letters">
-
-  <h2 class="page-heading">Love Letters 💌</h2>
-  <p>Some feelings deserve to be written down.</p>
-
-  <div class="card">
-    <h3>Write a Letter ♡</h3>
-
-    <label>Letter Title</label>
-    <input id="letterTitle" placeholder="A letter for you...">
-
-    <label>To</label>
-    <input id="letterTo" placeholder="Your partner's name">
-
-    <label>Your Letter</label>
-    <textarea id="letterContent" placeholder="Write everything you want them to know..."></textarea>
-
-    <button class="primary" onclick="saveLetter()">Save My Letter ♡</button>
-  </div>
-
-  <h3 class="section-title">Our Letters</h3>
-  <div id="letterList">
-    <div class="empty">No letters yet. Write your first one! ♡</div>
-  </div>
-
+<section id="letters" class="view">
+<div class="card"><h3>Write a love letter</h3>
+<label>Title</label><input id="letterTitle" placeholder="A little note for you">
+<label>Your letter</label><textarea id="letterBody" placeholder="Write your thoughts here..."></textarea>
+<button class="btn" id="saveLetter">Save letter</button>
+</div>
+<div class="card"><h3>Our letters</h3><div id="letterList"></div></div>
 </section>
 
-
-<!-- ANNIVERSARY -->
-
-<section class="page" id="anniversary">
-
-  <h2 class="page-heading">Our Anniversary ♡</h2>
-  <p>Every second, every minute, every day matters.</p>
-
-  <div class="card">
-    <h3>Our Special Date</h3>
-    <label>Relationship Start Date</label>
-    <input type="date" id="startDate">
-    <button class="primary" onclick="saveAnniversary()">Save Anniversary</button>
-  </div>
-
-  <div class="countdown">
-    <span>WE HAVE BEEN TOGETHER FOR</span>
-    <strong id="totalDays">0</strong>
-    <span>beautiful days ♡</span>
-  </div>
-
-  <div class="grid">
-    <div class="card">
-      <h3 id="months">0</h3>
-      <p>Months together</p>
-    </div>
-    <div class="card">
-      <h3 id="years">0</h3>
-      <p>Years together</p>
-    </div>
-  </div>
-
-  <div class="card" style="margin-top:18px">
-    <h3>Next Anniversary</h3>
-    <p id="nextAnniversary">Set your relationship date to begin.</p>
-  </div>
-
+<section id="anniversary" class="view">
+<div class="card"><h3>Our anniversary</h3>
+<label>Relationship start date</label><input id="startDate" type="date">
+<button class="btn" id="saveDate">Save date</button>
+<div class="hero" style="margin-top:18px"><div class="big" id="daysCount">♡</div><p>days together</p><p id="nextAnniversary"></p></div>
+</div>
 </section>
 
-
-<!-- MEMORIES -->
-
-<section class="page" id="memories">
-
-  <h2 class="page-heading">Our Memories 📸</h2>
-  <p>Little moments that mean everything.</p>
-
-  <div class="card">
-    <h3>Add a Memory</h3>
-
-    <label>Memory Title</label>
-    <input id="memoryTitle" placeholder="Our first picture...">
-
-    <label>Memory Description</label>
-    <textarea id="memoryDescription" placeholder="Tell your story..."></textarea>
-
-    <label>Choose a Picture</label>
-    <input type="file" id="memoryImage" accept="image/*">
-
-    <button class="primary" onclick="addMemory()">Save Memory ♡</button>
-    <p style="font-size:11px">Image previews are temporary in this first version.</p>
-  </div>
-
-  <h3 class="section-title">Our Gallery</h3>
-  <div class="memory-grid" id="memoryList">
-    <div class="empty">Your memories will appear here. ♡</div>
-  </div>
-
+<section id="memories" class="view">
+<div class="card"><h3>Add a memory</h3>
+<label>Choose photo</label><input id="memoryPhoto" type="file" accept="image/*">
+<label>Caption</label><input id="memoryCaption" placeholder="Our favorite moment">
+<button class="btn" id="addMemory">Save memory</button>
+<p class="muted">Demo photos are stored in this browser. Large photo collections need online storage.</p>
+</div>
+<div class="card"><h3>Our gallery</h3><div id="gallery" class="gallery"></div></div>
 </section>
 
-
-<!-- SETTINGS -->
-
-<section class="page" id="settings">
-
-  <h2 class="page-heading">Settings ⚙</h2>
-  <p>Customize your little world.</p>
-
-  <div class="card">
-    <h3>Couple Profile</h3>
-
-    <label>Couple Display Name</label>
-    <input id="coupleName" placeholder="Our Little World">
-
-    <button class="primary" onclick="saveProfile()">Save Profile</button>
-  </div>
-
-  <div class="card" style="margin-top:18px">
-    <h3>About SNLOVE</h3>
-    <p>SNLOVE is a private website concept designed for couples everywhere.</p>
-    <p>Version 1.0 — Ice Blue Edition 🩵</p>
-  </div>
-
+<section id="calendar" class="view">
+<div class="card"><h3>Our special dates</h3>
+<label>Event name</label><input id="eventName" placeholder="Birthday, trip, anniversary">
+<label>Date</label><input id="eventDate" type="date">
+<button class="btn" id="addEvent">Add event</button>
+<div id="eventList"></div>
+</div>
 </section>
 
+<section id="questions" class="view">
+<div class="card"><h3>Daily question ♡</h3>
+<p id="questionText" class="big" style="font-size:25px"></p>
+<label>Your answer</label><textarea id="questionAnswer" placeholder="Write your answer..."></textarea>
+<button class="btn" id="saveAnswer">Save answer</button>
+<div id="answerList"></div>
+</div>
+</section>
+
+<section id="milestones" class="view">
+<div class="card"><h3>Our milestones</h3>
+<label>Milestone title</label><input id="milestoneName" placeholder="Our first trip">
+<label>Date</label><input id="milestoneDate" type="date">
+<label>What happened?</label><textarea id="milestoneDescription" placeholder="Tell the story..."></textarea>
+<button class="btn" id="addMilestone">Save milestone</button>
+<div id="milestoneList"></div>
+</div>
+</section>
+
+<section id="notes" class="view">
+<div class="card"><h3>A little love note for today</h3>
+<div class="hero"><p id="randomNote" class="big" style="font-size:24px">You make ordinary days special. ♡</p></div>
+<button class="btn" id="newNote">Give me another note</button>
+</div>
+</section>
+
+<section id="slideshow" class="view">
+<div class="card"><h3>Our memory slideshow</h3>
+<p class="muted">Add photos in Memories to see them here.</p>
+<img id="slideImage" alt="Memory slideshow" class="hidden" style="width:100%;max-height:400px;object-fit:contain;border-radius:14px">
+<h3 id="slideCaption"></h3>
+<div class="actions"><button class="btn" id="previousSlide">Previous</button><button class="btn light" id="nextSlide">Next</button><button class="btn light" id="playSlide">Play slideshow</button></div>
+</div>
+</section>
+
+<section id="notifications" class="view">
+<div class="card"><h3>Notifications and reminders</h3>
+<p class="muted">Enable browser notifications if supported. This demo can remind you while the page is open.</p>
+<button class="btn" id="enableNotifications">Enable notifications</button>
+<label>Reminder message</label><input id="reminderText" placeholder="Remember your special day!">
+<label>Reminder time</label><input id="reminderTime" type="time">
+<button class="btn light" id="saveReminder">Set daily reminder</button>
+<div id="notificationStatus" class="muted"></div>
+</div>
+</section>
+
+<section id="settings" class="view">
+<div class="card"><h3>Your profile</h3>
+<label>Display name</label><input id="profileName">
+<button class="btn" id="saveProfile">Save profile</button>
+</div>
+<div class="card"><h3>Partner connection</h3>
+<p class="muted">Generate a demo invitation code. Real partner linking requires a secure online database.</p>
+<button class="btn" id="generateCode">Generate invitation code</button>
+<div id="inviteCode" class="empty">No code yet.</div>
+<button class="btn light" id="copyCode">Copy code</button>
+<label>Partner's invitation code</label><input id="partnerCode" placeholder="Enter code">
+<button class="btn" id="connectPartner">Connect demo partner</button>
+<p id="partnerStatus" class="muted">No partner connected.</p>
+</div>
+<div class="card"><h3>Appearance</h3>
+<label>Choose a theme</label>
+<select id="themeSelect"><option value="blue">Ice blue</option><option value="lavender">Lavender</option><option value="pink">Soft pink</option></select>
+</div>
+<div class="card"><h3>Privacy</h3>
+<p class="muted">Location sharing is controlled separately in the Location Tracker.</p>
+<button class="btn light" id="stopFromSettings">Stop location sharing</button>
+<button class="btn danger" id="logout">Log out</button>
+</div>
+</section>
+
+<div class="foot">SNLOVE ♡ Made with care.</div>
 </main>
 </div>
 
-
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
+const $=id=>document.getElementById(id);
+const read=(k,d=[])=>{try{return JSON.parse(localStorage.getItem('snlove_'+k))??d}catch{return d}};
+const write=(k,v)=>localStorage.setItem('snlove_'+k,JSON.stringify(v));
+const questions=[
+"What is your favorite memory of us?",
+"What is one thing you want us to experience together?",
+"What little thing always reminds you of me?",
+"What is something new you want us to try?",
+"What is your favorite thing about our relationship?",
+"What place would you love to visit together?",
+"What song reminds you of us?",
+"What is one thing you appreciate today?"
+];
+const notes=[
+"You make ordinary days special. ♡",
+"Even the smallest moments become memories with you.",
+"Distance cannot erase the memories we make.",
+"Every new day is another reason to be grateful.",
+"You are part of my favorite memories.",
+"Here's a little reminder that you are appreciated.",
+"May we keep making beautiful memories together."
+];
+let map=null,marker=null,slideIndex=0,slideTimer=null;
+
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+// DEMO AUTHENTICATION
+function accounts(){return read('accounts',[])}
+function switchAuth(){let signup=$('signupForm').classList.toggle('hidden');$('loginForm').classList.toggle('hidden',signup);$('switchText').textContent=signup?'Already have an account?':"Don't have an account?";$('switchAuth').textContent=signup?'Log in':'Sign up'}
+$('switchAuth').onclick=switchAuth;
+$('signupForm').onsubmit=e=>{
+e.preventDefault();
+let email=$('signupEmail').value.toLowerCase().trim();
+if(accounts().some(a=>a.email===email))return alert('Account already exists in this browser.');
+let user={name:$('signupName').value.trim(),email,password:$('signupPassword').value};
+write('accounts',[...accounts(),user]);login(user);
+};
+$('loginForm').onsubmit=e=>{
+e.preventDefault();
+let user=accounts().find(a=>a.email===$('loginEmail').value.toLowerCase().trim()&&a.password===$('loginPassword').value);
+if(!user)return alert('Account not found. Create a demo account first.');
+login(user);
+};
+$('forgot').onclick=()=>alert('This demo does not send password-reset emails. Use a real authentication service for password recovery.');
+function login(user){write('session',{name:user.name,email:user.email});startApp()}
+function startApp(){
+$('auth').classList.add('hidden');$('app').classList.remove('hidden');
+let u=read('session',{});$('profileName').value=read('profile',u.name||'');
+$('userPill').textContent='♡ '+read('profile',u.name||'Hello');
+$('startDate').value=read('startDate','');
+$('themeSelect').value=read('theme','blue');document.body.className=read('theme','blue')==='blue'?'':read('theme','blue');
+renderAll();
+}
+if(read('session',null))startApp();
 
 // NAVIGATION
-
-function showPage(page) {
-  document.querySelectorAll('.page').forEach(p => {
-    p.classList.remove('active');
-  });
-
-  document.querySelectorAll('.nav-btn').forEach(b => {
-    b.classList.remove('active');
-  });
-
-  document.getElementById(page).classList.add('active');
-
-  const button = document.querySelector(`[data-page="${page}"]`);
-  if(button) button.classList.add('active');
-
-  const titles = {
-    dashboard: 'Dashboard',
-    location: 'Location Tracker',
-    letters: 'Love Letters',
-    anniversary: 'Anniversary',
-    memories: 'Our Memories',
-    settings: 'Settings'
-  };
-
-  document.getElementById('pageTitle').textContent = titles[page];
-
-  document.getElementById('sidebar').classList.remove('open');
+const titles={dashboard:'Our little universe',location:'Location tracker',letters:'Love letters',anniversary:'Our anniversary',memories:'Our memories',calendar:'Special dates',questions:'Daily questions',milestones:'Our milestones',notes:'Little love notes',slideshow:'Memory slideshow',notifications:'Notifications',settings:'Settings'};
+function go(page){
+document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+$(page).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+$('pageTitle').textContent=titles[page];
+if(page==='location')setTimeout(initMap,150);
+if(page==='slideshow')showSlide();
 }
-
-document.querySelectorAll('.nav-btn').forEach(button => {
-  button.addEventListener('click', () => {
-    showPage(button.dataset.page);
-  });
-});
-
-function toggleMenu() {
-  document.getElementById('sidebar').classList.toggle('open');
-}
-
-
-// PROFILE
-
-function saveProfile() {
-  const name = document.getElementById('coupleName').value.trim();
-
-  if(!name) {
-    alert('Please enter a couple name.');
-    return;
-  }
-
-  localStorage.setItem('snlove_profile', name);
-  loadProfile();
-  alert('Profile saved!');
-}
-
-function loadProfile() {
-  const name = localStorage.getItem('snlove_profile');
-
-  if(name) {
-    document.getElementById('profileName').textContent = name;
-    document.getElementById('coupleName').value = name;
-  }
-}
-
-
-// LOVE LETTERS
-
-function getLetters() {
-  return JSON.parse(localStorage.getItem('snlove_letters') || '[]');
-}
-
-function saveLetter() {
-  const title = document.getElementById('letterTitle').value.trim();
-  const to = document.getElementById('letterTo').value.trim();
-  const content = document.getElementById('letterContent').value.trim();
-
-  if(!title || !to || !content) {
-    alert('Please complete all the letter fields.');
-    return;
-  }
-
-  const letters = getLetters();
-
-  letters.unshift({
-    id: Date.now(),
-    title,
-    to,
-    content,
-    date: new Date().toLocaleDateString()
-  });
-
-  localStorage.setItem('snlove_letters', JSON.stringify(letters));
-
-  document.getElementById('letterTitle').value = '';
-  document.getElementById('letterTo').value = '';
-  document.getElementById('letterContent').value = '';
-
-  renderLetters();
-  alert('Your letter has been saved! ♡');
-}
-
-function deleteLetter(id) {
-  const letters = getLetters().filter(l => l.id !== id);
-  localStorage.setItem('snlove_letters', JSON.stringify(letters));
-  renderLetters();
-}
-
-function renderLetters() {
-  const list = document.getElementById('letterList');
-  const letters = getLetters();
-
-  if(!letters.length) {
-    list.innerHTML = '<div class="empty">No letters yet. Write your first one! ♡</div>';
-    return;
-  }
-
-  list.innerHTML = letters.map(l => `
-    <div class="letter">
-      <h4>💌 ${escapeHTML(l.title)}</h4>
-      <small>To: ${escapeHTML(l.to)} · ${escapeHTML(l.date)}</small>
-      <p>${escapeHTML(l.content)}</p>
-      <button class="secondary" onclick="deleteLetter(${l.id})">Delete</button>
-    </div>
-  `).join('');
-}
-
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
 
 // ANNIVERSARY
-
-function saveAnniversary() {
-  const date = document.getElementById('startDate').value;
-
-  if(!date) {
-    alert('Please select your anniversary date.');
-    return;
-  }
-
-  if(new Date(date + 'T00:00:00') > new Date()) {
-    alert('Please select a date that is not in the future.');
-    return;
-  }
-
-  localStorage.setItem('snlove_anniversary', date);
-  updateAnniversary();
-  alert('Anniversary saved! ♡');
+function countDays(){
+let d=read('startDate','');if(!d)return null;
+let n=Math.floor((new Date().setHours(0,0,0,0)-new Date(d+'T00:00:00'))/86400000);
+return n>=0?n:null;
+}
+$('saveDate').onclick=()=>{
+let d=$('startDate').value;if(!d)return alert('Choose your anniversary date.');
+write('startDate',d);renderAll();
+};
+function renderAnniversary(){
+let n=countDays();
+$('daysCount').textContent=n===null?'♡':n.toLocaleString();
+if(n===null){$('nextAnniversary').textContent='Choose your relationship start date.';return}
+let d=new Date(read('startDate')+'T00:00:00');
+let next=new Date(new Date().getFullYear(),d.getMonth(),d.getDate());
+if(next<new Date(new Date().setHours(0,0,0,0)))next.setFullYear(next.getFullYear()+1);
+let left=Math.ceil((next-new Date(new Date().setHours(0,0,0,0)))/86400000);
+$('nextAnniversary').textContent=left===0?'Happy anniversary! ♡':left+' days until your next anniversary.';
+$('dashAnniversary').textContent=left+' days until your next anniversary.';
 }
 
-function updateAnniversary() {
-  const saved = localStorage.getItem('snlove_anniversary');
-
-  if(!saved) return;
-
-  document.getElementById('startDate').value = saved;
-
-  const start = new Date(saved + 'T00:00:00');
-  const now = new Date();
-
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
-  let days = Math.floor((today - start) / 86400000);
-
-  if(days < 0) return;
-
-  document.getElementById('totalDays').textContent =
-    days.toLocaleString();
-
-  document.getElementById('dashDays').textContent =
-    days.toLocaleString();
-
-  let years = now.getFullYear() - start.getFullYear();
-  let months = now.getMonth() - start.getMonth();
-
-  if(now.getDate() < start.getDate()) months--;
-
-  if(months < 0) {
-    years--;
-    months += 12;
-  }
-
-  document.getElementById('years').textContent = years;
-  document.getElementById('months').textContent = years * 12 + months;
-
-  let next = new Date(
-    now.getFullYear(),
-    start.getMonth(),
-    start.getDate()
-  );
-
-  if(next <= today) {
-    next.setFullYear(now.getFullYear() + 1);
-  }
-
-  const remaining = Math.ceil((next - today) / 86400000);
-
-  document.getElementById('nextAnniversary').textContent =
-    remaining === 0 ? 'Your anniversary is today! ♡' :
-    remaining + ' days until your next yearly anniversary! ♡';
+// LETTERS
+$('saveLetter').onclick=()=>{
+let title=$('letterTitle').value.trim(),body=$('letterBody').value.trim();
+if(!title||!body)return alert('Write a title and letter first.');
+let a=read('letters');a.unshift({id:Date.now(),title,body,date:new Date().toLocaleDateString()});write('letters',a);
+$('letterTitle').value='';$('letterBody').value='';renderAll();
+};
+function renderLetters(){
+let a=read('letters');
+$('letterList').innerHTML=a.length?a.map(x=>`<div class="item"><strong>${esc(x.title)}</strong><small>${esc(x.date)}</small><p>${esc(x.body).replace(/\n/g,'<br>')}</p><button class="btn outline" onclick="removeItem('letters',${x.id})">Delete</button></div>`).join(''):'<div class="empty">Your letters will appear here.</div>';
 }
-
-
-// LOCATION
-
-let locationWatch = null;
-
-function getLocation() {
-  const result = document.getElementById('locationResult');
-
-  if(!navigator.geolocation) {
-    result.textContent = 'Your browser does not support location access.';
-    return;
-  }
-
-  result.textContent = 'Requesting location permission...';
-
-  navigator.geolocation.getCurrentPosition(
-    position => {
-      const lat = position.coords.latitude;
-      const lon = position.coords.longitude;
-
-      result.textContent =
-        'Your device location: ' +
-        lat.toFixed(5) + ', ' + lon.toFixed(5);
-    },
-    error => {
-      result.textContent = 'Location unavailable. Please check browser permissions.';
-    },
-    { enableHighAccuracy: true, timeout: 15000 }
-  );
-}
-
-function stopLocation() {
-  if(locationWatch !== null) {
-    navigator.geolocation.clearWatch(locationWatch);
-    locationWatch = null;
-  }
-
-  document.getElementById('locationResult').textContent =
-    'Location access stopped.';
-
-}
-
 
 // MEMORIES
-
-function addMemory() {
-  const title = document.getElementById('memoryTitle').value.trim();
-  const description = document.getElementById('memoryDescription').value.trim();
-  const file = document.getElementById('memoryImage').files[0];
-
-  if(!title || !description) {
-    alert('Please add a title and description.');
-    return;
-  }
-
-  if(file && !file.type.startsWith('image/')) {
-    alert('Please select an image.');
-    return;
-  }
-
-  const memory = document.createElement('div');
-  memory.className = 'memory';
-
-  if(file) {
-    const image = document.createElement('img');
-    image.src = URL.createObjectURL(file);
-    image.alt = 'Memory picture';
-    memory.appendChild(image);
-  }
-
-  const heading = document.createElement('h4');
-  heading.textContent = '♡ ' + title;
-
-  const paragraph = document.createElement('p');
-  paragraph.textContent = description;
-
-  memory.appendChild(heading);
-  memory.appendChild(paragraph);
-
-  const list = document.getElementById('memoryList');
-
-  const empty = list.querySelector('.empty');
-  if(empty) empty.remove();
-
-  list.prepend(memory);
-
-  document.getElementById('memoryTitle').value = '';
-  document.getElementById('memoryDescription').value = '';
-  document.getElementById('memoryImage').value = '';
+$('addMemory').onclick=()=>{
+let f=$('memoryPhoto').files[0],caption=$('memoryCaption').value.trim();
+if(!f)return alert('Choose a photo first.');
+if(f.size>700000)return alert('Choose an image smaller than 700 KB for this demo.');
+let r=new FileReader();
+r.onload=()=>{
+let a=read('memories');a.unshift({id:Date.now(),src:r.result,caption:caption||'A special memory',date:new Date().toLocaleDateString()});
+try{write('memories',a)}catch(e){return alert('Browser storage is full. Try a smaller image.')}
+$('memoryPhoto').value='';$('memoryCaption').value='';renderAll();
+};r.readAsDataURL(f);
+};
+function renderGallery(){
+let a=read('memories');
+$('gallery').innerHTML=a.length?a.map(x=>`<div class="photo"><img src="${x.src}" alt="Memory"><div><strong>${esc(x.caption)}</strong><br><small>${esc(x.date)}</small><br><button class="btn outline" onclick="removeItem('memories',${x.id})">Delete</button></div></div>`).join(''):'<div class="empty">No photos yet.</div>';
 }
 
-
-// SECURITY HELPER
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[char]);
+// CALENDAR
+$('addEvent').onclick=()=>{
+let name=$('eventName').value.trim(),date=$('eventDate').value;
+if(!name||!date)return alert('Enter an event and date.');
+let a=read('events');a.push({id:Date.now(),name,date});a.sort((x,y)=>x.date.localeCompare(y.date));write('events',a);
+$('eventName').value='';$('eventDate').value='';renderAll();
+};
+function renderEvents(){
+let a=read('events');
+$('eventList').innerHTML=a.length?a.map(x=>`<div class="item"><strong>${esc(x.name)}</strong><br><small>${esc(x.date)}</small><br><button class="btn outline" onclick="removeItem('events',${x.id})">Remove</button></div>`).join(''):'<div class="empty">No special dates yet.</div>';
 }
 
+// DAILY QUESTIONS
+function todayQuestion(){let day=Math.floor(Date.now()/86400000);return questions[day%questions.length]}
+function renderQuestion(){$('questionText').textContent=todayQuestion();$('dashQuestion').textContent=todayQuestion();let a=read('answers');$('answerList').innerHTML=a.map(x=>`<div class="item"><small>${esc(x.date)}</small><p>${esc(x.answer)}</p></div>`).join('')}
+$('saveAnswer').onclick=()=>{
+let answer=$('questionAnswer').value.trim();if(!answer)return alert('Write your answer first.');
+let a=read('answers');a.unshift({answer,date:new Date().toLocaleDateString()});write('answers',a);$('questionAnswer').value='';renderQuestion();
+};
 
-// INITIALIZE
+// MILESTONES
+$('addMilestone').onclick=()=>{
+let name=$('milestoneName').value.trim(),date=$('milestoneDate').value,desc=$('milestoneDescription').value.trim();
+if(!name||!date)return alert('Add a title and date.');
+let a=read('milestones');a.unshift({id:Date.now(),name,date,desc});write('milestones',a);
+$('milestoneName').value='';$('milestoneDate').value='';$('milestoneDescription').value='';renderAll();
+};
+function renderMilestones(){
+let a=read('milestones');
+$('milestoneList').innerHTML=a.length?a.map(x=>`<div class="item"><strong>✦ ${esc(x.name)}</strong><br><small>${esc(x.date)}</small><p>${esc(x.desc)}</p><button class="btn outline" onclick="removeItem('milestones',${x.id})">Delete</button></div>`).join(''):'<div class="empty">Your milestones will appear here.</div>';
+}
 
-loadProfile();
-renderLetters();
-updateAnniversary();
+// RANDOM NOTES
+function newNote(){$('randomNote').textContent=notes[Math.floor(Math.random()*notes.length)]}
+$('newNote').onclick=newNote;
 
+// SLIDESHOW
+function showSlide(){
+let a=read('memories');
+if(!a.length){$('slideImage').classList.add('hidden');$('slideCaption').textContent='Add photos in Memories first.';return}
+slideIndex=(slideIndex+a.length)%a.length;
+$('slideImage').src=a[slideIndex].src;$('slideImage').classList.remove('hidden');
+$('slideCaption').textContent=a[slideIndex].caption;
+}
+$('nextSlide').onclick=()=>{slideIndex++;showSlide()};
+$('previousSlide').onclick=()=>{slideIndex--;showSlide()};
+$('playSlide').onclick=()=>{
+if(slideTimer){clearInterval(slideTimer);slideTimer=null;$('playSlide').textContent='Play slideshow';}
+else{showSlide();slideTimer=setInterval(()=>{slideIndex++;showSlide()},3000);$('playSlide').textContent='Stop slideshow';}
+};
+
+// LOCATION MAP
+function initMap(){
+if(map)return;
+if(!window.L){$('locationStatus').textContent='Map library could not load. Check your internet connection.';return}
+map=L.map('map').setView([15,0],2);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(map);
+}
+$('startLocation').onclick=()=>{
+if(!navigator.geolocation)return alert('Location is not supported by this browser.');
+$('locationStatus').textContent='Waiting for permission...';
+navigator.geolocation.getCurrentPosition(pos=>{
+initMap();if(!map)return;
+let lat=pos.coords.latitude,lon=pos.coords.longitude;
+map.setView([lat,lon],13);if(marker)marker.remove();
+marker=L.marker([lat,lon]).addTo(map).bindPopup('Your location').openPopup();
+$('locationStatus').textContent='Your location is displayed on this device.';
+},err=>{$('locationStatus').textContent='Location unavailable.';alert(err.message)});
+};
+function stopLocation(){if(marker){marker.remove();marker=null}$('locationStatus').textContent='Location sharing stopped.'}
+$('stopLocation').onclick=stopLocation;$('stopFromSettings').onclick=stopLocation;
+
+// NOTIFICATIONS AND REMINDERS
+$('enableNotifications').onclick=async()=>{
+if(!('Notification'in window))return alert('Notifications are not supported in this browser.');
+let p=await Notification.requestPermission();
+$('notificationStatus').textContent='Notification permission: '+p;
+};
+$('saveReminder').onclick=()=>{
+let message=$('reminderText').value.trim(),time=$('reminderTime').value;
+if(!message||!time)return alert('Enter a reminder and time.');
+write('reminder',{message,time});$('notificationStatus').textContent='Daily reminder saved in this browser. Keep the page open for the demo reminder.';
+};
+function checkReminder(){
+let r=read('reminder',null);if(!r)return;
+let now=new Date(),key=now.toDateString()+' '+r.time;
+if(now.toTimeString().slice(0,5)===r.time&&read('lastReminder','')!==key){
+write('lastReminder',key);
+if('Notification'in window&&Notification.permission==='granted')new Notification('SNLOVE ♡',{body:r.message});
+else alert('SNLOVE reminder: '+r.message);
+}
+}
+setInterval(checkReminder,30000);
+
+// PROFILE, INVITE, THEME
+$('saveProfile').onclick=()=>{
+let n=$('profileName').value.trim();if(!n)return alert('Enter a name.');
+write('profile',n);$('userPill').textContent='♡ '+n;alert('Profile saved.');
+};
+$('generateCode').onclick=()=>{
+let code='SN-'+Math.random().toString(36).slice(2,9).toUpperCase();write('invite',code);$('inviteCode').textContent=code;
+};
+$('copyCode').onclick=()=>{
+let code=read('invite','');if(!code)return alert('Generate a code first.');
+if(navigator.clipboard)navigator.clipboard.writeText(code).then(()=>alert('Code copied!')).catch(()=>alert(code));else alert(code);
+};
+$('connectPartner').onclick=()=>{
+let c=$('partnerCode').value.trim().toUpperCase();if(!c)return alert('Enter a partner code.');
+if(c===read('invite',''))return alert('Enter another person’s code.');
+write('partner',c);$('partnerStatus').textContent='Demo code saved: '+c;alert('Demo connection saved on this browser.');
+};
+$('themeSelect').onchange=()=>{
+let t=$('themeSelect').value;write('theme',t);document.body.className=t==='blue'?'':t;
+};
+
+// DELETE AND RENDER
+function removeItem(key,id){write(key,read(key).filter(x=>x.id!==id));renderAll()}
+function renderAll(){
+renderAnniversary();renderLetters();renderGallery();renderEvents();renderQuestion();renderMilestones();
+$('statLetters').textContent=read('letters').length;
+$('statMemories').textContent=read('memories').length;
+$('statEvents').textContent=read('events').length;
+$('statMilestones').textContent=read('milestones').length;
+$('dashDays').textContent=countDays()??'♡';
+$('partnerStatus').textContent=read('partner','')?'Demo linked':'Not linked';
+$('inviteCode').textContent=read('invite','No code yet.');
+$('partnerStatus').textContent=read('partner','')?'Demo partner code: '+read('partner'):'No partner connected.';
+}
+$('logout').onclick=()=>{
+if(slideTimer)clearInterval(slideTimer);
+localStorage.removeItem('snlove_session');
+$('app').classList.add('hidden');$('auth').classList.remove('hidden');
+$('loginForm').reset();
+};
 </script>
-
 </body>
 </html>
