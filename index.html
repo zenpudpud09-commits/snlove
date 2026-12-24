@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -108,6 +107,37 @@ textarea{min-height:110px;resize:vertical}
  .grid{gap:9px}
  .card{padding:15px}
 }
+
+.auth-wrap{display:flex;flex-direction:column;gap:18px;overflow:hidden}
+.miss-scene{width:min(850px,100%);min-height:190px;position:relative;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:13px;padding:42px 22px 35px;border-radius:22px;background:linear-gradient(120deg,#e5f5ff,#fff,#e9f1ff);border:1px solid #d9edfb;box-shadow:var(--shadow);overflow:hidden}
+.miss-scene strong{position:absolute;top:12px;color:#568db6;font:700 20px 'Playfair Display';letter-spacing:2px}
+.miss-scene span{font-weight:700;color:#6e9fc3;animation:pump 1.8s ease-in-out infinite alternate;text-shadow:0 0 10px #b8e2ff}
+.miss-scene span:nth-of-type(2n){color:#9b9bd0;animation-delay:.4s}
+.miss-scene span:nth-of-type(3n){animation-delay:.8s}
+@keyframes pump{to{transform:scale(1.15);opacity:.65}}
+.route-line{position:absolute;bottom:10px;color:#78afd5;letter-spacing:3px}
+.same-moon{position:relative;text-align:center;overflow:hidden;background:linear-gradient(135deg,#182d55,#354c7b,#7773a6);color:white;min-height:230px;padding:22px}
+.same-moon h3{color:white;margin:10px}
+.same-moon p{color:#d5e1ff}
+.moon{font-size:42px;color:#fff4c7}
+.stars{color:#e5eaff;letter-spacing:10px}
+.houses{display:flex;align-items:end;justify-content:space-around;max-width:560px;margin:10px auto;gap:12px}
+.house{width:105px;height:85px;border-radius:8px;padding:12px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 0 20px #a6c8ff55}
+.blue-house{background:#527eb4}
+.purple-house{background:#8b79bd}
+.house b{font-size:12px}
+.house small{font-size:9px}
+.hearts{color:#ffd9ee;animation:float 2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+
+.qr-wrap{text-align:center;margin-top:14px}
+.qr-wrap img{width:150px;height:150px;object-fit:contain;background:white;padding:8px;border-radius:12px}
+.calendar-head{display:flex;justify-content:space-between;align-items:center}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.calendar-day{min-height:52px;padding:6px;background:#f4faff;border:1px solid #e5f1f9;border-radius:8px;font-size:12px}
+.calendar-day.today{border:2px solid #80b8dc}
+.calendar-day.has-event{background:#e1f2ff}
+.calendar-day small{display:block;color:#548bb3;font-size:9px;overflow-wrap:anywhere}
 </style>
 </head>
 
@@ -115,6 +145,7 @@ textarea{min-height:110px;resize:vertical}
 
 <!-- LOGIN AND SIGNUP -->
 <section id="authView" class="auth-wrap">
+ <div class="miss-scene"><strong>WELCOME TO SNLOVE ♡</strong><span>Te extraño</span><span>会いたい</span><span>Je te manque</span><span>我想你</span><span>Mi manchi</span><span>보고 싶어</span><span>Ich vermisse dich</span><span>Namimiss kita</span><span>أفتقدك</span><span>Я скучаю</span><div class="route-line">📍　〰 〰 〰 〰 〰　📍</div><i>♡　♥　♡</i></div>
  <div class="auth-card">
   <div class="brand">SN<span>♡</span>LOVE</div>
   <p class="muted" style="text-align:center">Together, wherever. A private little world for two.</p>
@@ -162,11 +193,12 @@ textarea{min-height:110px;resize:vertical}
  <button class="nav-btn" data-page="anniversary">♡ Anniversary</button>
  <button class="nav-btn" data-page="memories">▧ Our memories</button>
  <button class="nav-btn" data-page="calendar">▦ Shared calendar</button>
- <button class="nav-btn" data-page="moments">✧ Daily questions</button>
- <button class="nav-btn" data-page="milestones">✦ Milestones</button>
- <button class="nav-btn" data-page="surprises">🎁 Surprise box</button>
+ <!-- removed: Daily questions -->
+ <!-- removed: Milestones -->
+ <!-- removed: Surprise box -->
  <button class="nav-btn" data-page="playlist">♫ Our playlist</button>
- <button class="nav-btn" data-page="quiz">♡ Couple quiz</button>
+ <button class="nav-btn" data-page="keepsakes">♡ Memory jar & our sky</button>
+ <!-- removed: Couple quiz -->
 
  <div class="sidebar-bottom">
   <div class="nav-label">PREFERENCES</div>
@@ -190,6 +222,7 @@ textarea{min-height:110px;resize:vertical}
 
 <!-- DASHBOARD -->
 <section class="page active" id="dashboard">
+ <div class="same-moon card"><div class="moon">☾</div><div class="stars">✦　·　✧　·　✦　·　✧</div><div class="houses"><div class="house blue-house">♡<b>Boy</b><small>thinking of you</small></div><div class="hearts">♡　♥　♡　♥</div><div class="house purple-house">♡<b>Girl</b><small>thinking of you</small></div></div><h3>Same moon, different places.</h3><p>Two homes, one sky. ♡</p></div>
  <div class="hero">
   <h1>Welcome to SNLOVE ♡</h1>
   <p>A little place for the two of you. Keep your memories, celebrate special dates and stay connected with consent.</p>
@@ -232,6 +265,11 @@ textarea{min-height:110px;resize:vertical}
   <p>Generate an invitation code and share it privately with your partner.</p>
   <button class="primary" onclick="createInvite()">Generate invitation code</button>
   <div id="inviteOutput" class="item hidden"></div>
+  <div id="inviteQR" class="qr-wrap hidden">
+   <p class="small">Scan this QR code:</p>
+   <img id="qrImage" alt="Invitation QR code">
+   <p id="inviteLink" class="small"></p>
+  </div>
  </div>
  <div class="card">
   <h3>Accept an invitation</h3>
@@ -337,57 +375,15 @@ textarea{min-height:110px;resize:vertical}
   <textarea id="eventNotes" placeholder="Optional details"></textarea>
   <button class="primary" onclick="addEvent()">Add event</button>
  </div>
+ <div class="card">
+  <div class="calendar-head">
+   <button class="secondary" onclick="changeMonth(-1)">‹</button>
+   <h3 id="calendarMonth"></h3>
+   <button class="secondary" onclick="changeMonth(1)">›</button>
+  </div>
+  <div class="calendar-grid" id="calendarGrid"></div>
+ </div>
  <div id="eventList" class="empty">No events yet.</div>
-</section>
-
-<!-- DAILY QUESTIONS -->
-<section class="page" id="moments">
- <h2 class="page-heading">Little daily moments ✧</h2>
- <div class="card">
-  <h3>Question of the day</h3>
-  <p id="dailyQuestion" style="font-size:18px;color:var(--dark)">What is one small thing that made you happy today?</p>
-  <button class="secondary" onclick="nextQuestion()">New question</button>
-  <label style="display:block;margin-top:15px">Your answer</label>
-  <textarea id="dailyAnswer" placeholder="Write your answer..."></textarea>
-  <button class="primary" onclick="saveAnswer()">Save answer</button>
-  <p id="answerStatus" class="small"></p>
- </div>
-</section>
-
-<!-- MILESTONES -->
-<section class="page" id="milestones">
- <h2 class="page-heading">Our milestones ✦</h2>
- <div class="card">
-  <h3>Add a milestone</h3>
-  <label>Milestone title</label>
-  <input id="mileTitle" placeholder="Our first meeting...">
-  <label>Date</label>
-  <input id="mileDate" type="date">
-  <label>Story</label>
-  <textarea id="mileStory" placeholder="Write what made this moment special..."></textarea>
-  <button class="primary" onclick="addMilestone()">Save milestone</button>
- </div>
- <div id="milestoneList" class="empty">Your milestones will appear here.</div>
-</section>
-
-<!-- SURPRISE BOX -->
-<section class="page" id="surprises">
- <h2 class="page-heading">A little surprise 🎁</h2>
- <div class="card">
-  <h3>Surprise box</h3>
-  <p class="muted">Save a little note for a future moment.</p>
-  <label>Surprise title</label>
-  <input id="surpriseTitle" placeholder="Open when you need motivation...">
-  <label>Your note</label>
-  <textarea id="surpriseText" placeholder="Write a kind note..."></textarea>
-  <button class="primary" onclick="addSurprise()">Save surprise</button>
- </div>
- <div class="card">
-  <h3>Random little reminder</h3>
-  <p id="randomNote">You deserve kind words on ordinary days, too. ♡</p>
-  <button class="secondary" onclick="randomLittleNote()">Show another note</button>
- </div>
- <div id="surpriseList" class="empty">No surprises saved yet.</div>
 </section>
 
 <!-- PLAYLIST -->
@@ -406,16 +402,9 @@ textarea{min-height:110px;resize:vertical}
  <div id="songList" class="empty">Add songs that remind you of good memories.</div>
 </section>
 
-<!-- QUIZ, MEMORY JAR AND OUR SKY -->
-<section class="page" id="quiz">
- <h2 class="page-heading">Our little activities ♡</h2>
- <div class="card">
-  <h3 id="quizQuestion">What is one thing that always makes you smile?</h3>
-  <input id="quizAnswer" placeholder="Type your answer">
-  <button class="primary" onclick="saveQuizAnswer()">Save my answer</button>
-  <button class="secondary" onclick="nextQuizQuestion()">Next question</button>
-  <p class="small" id="quizStatus"></p>
- </div>
+<!-- MEMORY JAR AND OUR SKY -->
+<section class="page" id="keepsakes">
+ <h2 class="page-heading">Little keepsakes ♡</h2>
  <div class="card">
   <h3>Memory jar</h3>
   <label>Add a happy little moment</label>
@@ -488,6 +477,7 @@ let currentUser = localStorage.getItem("snlove_current") || "";
 let map = null;
 let marker = null;
 let watchId = null;
+let calendarCursor = new Date();
 
 const defaults = () => ({
  name:"",
@@ -669,15 +659,11 @@ function renderAll(){
  renderLetters();
  renderMemories();
  renderEvents();
- renderMilestones();
- renderSurprises();
+ renderCalendar();
  renderSongs();
  renderJar();
  updateAnniversary();
 
- $("dailyAnswer").value=d.answer || "";
- $("dailyQuestion").textContent=questions[d.question||0];
- $("quizQuestion").textContent=quizQs[d.qi||0];
  $("skyDate").value=d.skyDate || "";
  $("skyMessage").textContent=d.skyDate?"Saved date: "+d.skyDate:"";
 
@@ -777,6 +763,49 @@ function addMemory(){
  }
 }
 
+function changeMonth(delta){
+ calendarCursor.setMonth(calendarCursor.getMonth()+delta);
+ renderCalendar();
+}
+
+function renderCalendar(){
+ const grid=$("calendarGrid");
+ const title=$("calendarMonth");
+
+ if(!grid||!title)return;
+
+ const y=calendarCursor.getFullYear();
+ const m=calendarCursor.getMonth();
+
+ title.textContent=new Date(y,m,1).toLocaleDateString(undefined,{
+  month:"long",
+  year:"numeric"
+ });
+
+ const first=new Date(y,m,1).getDay();
+ const days=new Date(y,m+1,0).getDate();
+ const today=new Date();
+
+ const names=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+ let html=names.map(n=>`<div class="calendar-day"><b>${n}</b></div>`).join("");
+
+ for(let i=0;i<first;i++)html+='<div></div>';
+
+ for(let d=1;d<=days;d++){
+  const key=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  const ev=data().events.filter(e=>e.date===key);
+
+  const cls=
+   (today.getFullYear()===y&&today.getMonth()===m&&today.getDate()===d?' today':'')+
+   (ev.length?' has-event':'');
+
+  html+=`<div class="calendar-day${cls}">${d}${ev.map(e=>`<small>${esc(e.title)}</small>`).join('')}</div>`;
+ }
+
+ grid.innerHTML=html;
+}
+
 function renderEvents(){
  const a=data().events;
 
@@ -812,91 +841,7 @@ function addEvent(){
  $("eventNotes").value="";
 
  renderEvents();
-}
-
-function renderMilestones(){
- const a=data().milestones;
-
- $("milestoneList").innerHTML=a.length
- ?a.map((x,i)=>`
-  <div class="item">
-   <b>${esc(x.title)}</b> · ${esc(x.date)}
-   <p>${esc(x.story)}</p>
-   <button class="danger" onclick="removeItem('milestones',${i})">Delete</button>
-  </div>`).join("")
- :'<div class="empty">Your milestones will appear here.</div>';
-}
-
-function addMilestone(){
- const title=$("mileTitle").value.trim();
- const date=$("mileDate").value;
-
- if(!title || !date){
-  alert("Enter a title and date.");
-  return;
- }
-
- data().milestones.unshift({
-  title,
-  date,
-  story:$("mileStory").value.trim()
- });
-
- saveDB();
-
- $("mileTitle").value="";
- $("mileDate").value="";
- $("mileStory").value="";
-
- renderMilestones();
-}
-
-function renderSurprises(){
- const a=data().surprises;
-
- $("surpriseList").innerHTML=a.length
- ?a.map((x,i)=>`
-  <div class="item">
-   <b>${esc(x.title)}</b>
-   <p>${esc(x.text)}</p>
-   <button class="danger" onclick="removeItem('surprises',${i})">Delete</button>
-  </div>`).join("")
- :'<div class="empty">No surprises saved yet.</div>';
-}
-
-function addSurprise(){
- const title=$("surpriseTitle").value.trim();
- const text=$("surpriseText").value.trim();
-
- if(!title || !text){
-  alert("Add a title and note.");
-  return;
- }
-
- data().surprises.unshift({title,text});
- saveDB();
-
- $("surpriseTitle").value="";
- $("surpriseText").value="";
-
- renderSurprises();
-}
-
-function randomLittleNote(){
- const notes=[
-  "You deserve kind words on ordinary days, too. ♡",
-  "Small moments can become favorite memories.",
-  "Take a moment to appreciate how far you have come.",
-  "A thoughtful message can brighten an ordinary day.",
-  "Remember to celebrate the little things."
- ];
-
- $("randomNote").textContent=notes[Math.floor(Math.random()*notes.length)];
-}
-
-function newReminder(){
- randomLittleNote();
- $("dailyReminder").textContent=$("randomNote").textContent;
+ renderCalendar();
 }
 
 function renderSongs(){
@@ -960,61 +905,6 @@ function addJarMemory(){
 
  $("jarText").value="";
  renderJar();
-}
-
-const questions=[
- "What is one small thing that made you happy today?",
- "What is a memory that always makes you smile?",
- "What is something new you want to try together?",
- "What is one thing you appreciate about your partner?",
- "What place would you like to visit someday?"
-];
-
-function nextQuestion(){
- const d=data();
- d.question=(d.question+1)%questions.length;
- $("dailyQuestion").textContent=questions[d.question];
- saveDB();
-}
-
-function saveAnswer(){
- data().answer=$("dailyAnswer").value;
- saveDB();
- $("answerStatus").textContent="Answer saved on this browser.";
-}
-
-const quizQs=[
- "What is one thing that always makes you smile?",
- "What is your favorite shared memory?",
- "What is a place you would like to visit?",
- "What helps you feel appreciated?"
-];
-
-function nextQuizQuestion(){
- const d=data();
- d.qi=(d.qi+1)%quizQs.length;
- $("quizQuestion").textContent=quizQs[d.qi];
- $("quizAnswer").value="";
- $("quizStatus").textContent="";
- saveDB();
-}
-
-function saveQuizAnswer(){
- const value=$("quizAnswer").value.trim();
-
- if(!value){
-  alert("Type an answer first.");
-  return;
- }
-
- data().quiz.push({
-  question:$("quizQuestion").textContent,
-  answer:value
- });
-
- saveDB();
- $("quizStatus").textContent="Answer saved on this browser.";
- $("quizAnswer").value="";
 }
 
 function saveSkyDate(){
@@ -1100,13 +990,11 @@ function removeItem(key,index){
   letters:renderLetters,
   memories:renderMemories,
   events:renderEvents,
-  milestones:renderMilestones,
-  surprises:renderSurprises,
   songs:renderSongs,
   jar:renderJar
  };
 
- renderers[key]();
+ if(renderers[key])renderers[key]();
 }
 
 function saveProfile(){
@@ -1237,6 +1125,18 @@ function acceptInvite(){
 
 function disconnectPartner(){
  alert("No online partner is connected in this local demo.");
+}
+
+function randomLittleNote(){
+ const notes=[
+  "You deserve kind words on ordinary days, too. ♡",
+  "Small moments can become favorite memories.",
+  "Take a moment to appreciate how far you have come.",
+  "A thoughtful message can brighten an ordinary day.",
+  "Remember to celebrate the little things."
+ ];
+
+ $("dailyReminder").textContent=notes[Math.floor(Math.random()*notes.length)];
 }
 
 function renderStart(){
