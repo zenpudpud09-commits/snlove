@@ -145,7 +145,7 @@ textarea{min-height:110px;resize:vertical}
 <body>
 
 <!-- LOGIN AND SIGNUP -->
-<section id="authView" class="hidden">
+<section id="authView" class="auth-wrap">
  <div class="miss-scene"><strong>WELCOME TO SNLOVE ♡</strong><span>Te extraño</span><span>会いたい</span><span>Je te manque</span><span>我想你</span><span>Mi manchi</span><span>보고 싶어</span><span>Ich vermisse dich</span><span>Namimiss kita</span><span>أفتقدك</span><span>Я скучаю</span><div class="route-line">📍　〰 〰 〰 〰 〰　📍</div><i>♡　♥　♡</i></div>
  <div class="auth-card">
   <div class="brand">SN<span>♡</span>LOVE</div>
@@ -176,7 +176,7 @@ textarea{min-height:110px;resize:vertical}
 </section>
 
 <!-- MAIN APPLICATION -->
-<div id="appView" class="layout">
+<div id="appView" class="layout hidden">
 <aside class="sidebar" id="sidebar">
  <div class="logo">SN<span>♡</span>LOVE</div>
 
@@ -203,7 +203,7 @@ textarea{min-height:110px;resize:vertical}
 
  <div class="sidebar-bottom">
   <div class="nav-label">PREFERENCES</div>
-  <button class="nav-btn" data-page="settings">⚙ Settings</button>
+  <button class="nav-btn" data-page="settings">⚙ Settings</button><button class="nav-btn" onclick="logout()">↪ Log out</button>
   
  </div>
 </aside>
@@ -363,7 +363,7 @@ if(!reduce){send();setInterval(send,900)}
 <!-- PARTNER CONNECTION -->
 <section class="page" id="connection">
  <h2 class="page-heading">Partner connection ♡</h2>
- <div class="card"><h3>Invite your partner</h3><p>Use the Share button for this page, invite your partner with edit access and send them the link. Invite only your partner: they can see and change what is shared here.</p></div><div class="card"><h3>Status</h3><p id="coupleInfo">Waiting for your partner.</p></div></section>
+ <div class="card"><h3>Invite your partner</h3><p>Send this private link to your partner only. They sign up or log in from it.</p><input id="link" readonly><button class="primary" id="copy">Copy invite link</button></div><div class="card"><h3>Status</h3><p id="coupleInfo">Waiting for your partner.</p></div></section>
 <!-- LOCATION -->
 <section class="page" id="location">
  <h2 class="page-heading">Our Location 🌍</h2>
@@ -1235,7 +1235,7 @@ const CITIES={Davao:[7.07,125.61],Manila:[14.6,120.98],Cebu:[10.32,123.89],Tokyo
 Object.keys(CITIES).forEach(c=>$("city").add(new Option(c,c)));
 window.alert=t=>{const e=$("toast");e.textContent=t;e.classList.remove("hidden");setTimeout(()=>e.classList.add("hidden"),4000)};
 const fail=()=>alert("That didn’t save or load. Check that you have edit access.");
-const blob=u=>typeof u==="string"&&u.startsWith("/_blob/")?u:"";
+const blob=u=>typeof u==="string"&&u.startsWith("data:image/")&&!/["<>]/.test(u)?u:"";
 function data(){return S}
 const all=[];
 function saveDB(){
@@ -1299,8 +1299,8 @@ function showPeople(){
  $("km").textContent="♡";
  if(me.place&&them&&them.place){const r=x=>x*Math.PI/180,q=Math.sin(r(them.lat-me.lat)/2)**2+Math.cos(r(me.lat))*Math.cos(r(them.lat))*Math.sin(r(them.lon-me.lon)/2)**2;$("km").textContent=Math.round(12742*Math.asin(Math.sqrt(q))).toLocaleString()+" km"}
 }
-(async()=>{
- const c=window.claude;
+async function start(){
+ const c=window.cloud;
  renderCalendar();
  const u=c&&await c.use("user");store=c&&await c.use("db");
  if(!u||!store){store=null;$("connectionBadge").textContent="Not signed in";return}
@@ -1310,6 +1310,69 @@ function showPeople(){
  store.collection("data/users/"+uid).onSnapshot(s=>{drafts=rows(s).map(x=>({...x,path:"data/users/"+uid+"/"+x.id}));load()},fail);
  store.collection("people").onSnapshot(s=>{people={};s.docs.forEach(d=>people[d.id]=d.data());showPeople()},fail);
  store.collection("shared").onSnapshot(s=>{s.docs.forEach(d=>{const v=d.data().date;if(d.id==="anniversary")S.anniversary=v;else{S.skyDate=v;$("skyDate").value=v;$("skyMessage").textContent="Saved date: "+v}});updateAnniversary()},fail);
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// Paste your two Supabase values here
+const SUPABASE_URL="PASTE_PROJECT_URL", SUPABASE_KEY="PASTE_ANON_KEY";
+(()=>{
+ const form=$("authForm").cloneNode(true);$("authForm").replaceWith(form);
+ if(!SUPABASE_URL.startsWith("https://"))return msg("Setup needed: add your Supabase URL and anon key in this file.");
+ const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ const invite=new URLSearchParams(location.search).get("invite");
+ if(invite)localStorage.setItem("invite",invite);
+ let couple,me,started=false;const subs=[];
+ async function refresh(){
+  const {data:rows,error}=await sb.from("docs").select("path,data");
+  if(error)return subs.forEach(s=>s.bad(error));
+  subs.forEach(s=>{const hit=rows.filter(r=>r.path.slice(0,r.path.lastIndexOf("/"))===s.c).sort((a,b)=>a.path<b.path?-1:1),j=JSON.stringify(hit);
+   if(j!==s.last){s.last=j;s.cb({docs:hit.map(r=>({id:r.path.slice(s.c.length+1),data:()=>r.data}))})}});
+ }
+ const done=async q=>{const {error}=await q;if(error)throw error;await refresh()};
+ const doc=path=>({
+  set:d=>done(sb.from("docs").upsert({couple_id:couple,path,private_to:path.startsWith("data/users/")?me:null,data:d})),
+  delete:()=>done(sb.from("docs").delete().eq("path",path))});
+ const store={doc,collection:c=>({doc:id=>doc(c+"/"+id),onSnapshot:(cb,bad)=>{subs.push({c,cb,bad});refresh()}})};
+ const assets={upload:f=>new Promise((ok,no)=>{if(f.size>500000)return no(Error("Choose a photo under 500 KB."));const r=new FileReader();r.onload=()=>ok({url:r.result});r.onerror=no;r.readAsDataURL(f)})};
+ window.cloud={use:async n=>n==="user"?{id:async()=>me}:n==="db"?store:assets};
+ async function space(code){
+  const {data:c,error}=await sb.rpc("enter_space",{invite:code||null});
+  if(error)throw error;
+  const {data:m}=await sb.from("members").select("couple_id").single();couple=m.couple_id;
+  return c;
+ }
+ async function enter(user){
+  if(started)return;started=true;me=user.id;
+  let code;
+  try{code=await space(localStorage.getItem("invite"))}
+  catch(e){localStorage.removeItem("invite");alert(e.message);code=await space()}
+  localStorage.removeItem("invite");
+  $("authView").classList.add("hidden");$("appView").classList.remove("hidden");
+  const link=location.origin+location.pathname+"?invite="+code;
+  $("link").value=link;
+  $("copy").onclick=()=>navigator.clipboard.writeText(link).then(()=>alert("Link copied."));
+  await start();await refresh();
+  if(!people[me]&&user.user_metadata.name)mine({name:user.user_metadata.name});
+  setInterval(refresh,8000);
+ }
+ form.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const email=$("authEmail").value.trim(),password=$("authPassword").value;
+  const r=form.dataset.mode==="signup"
+   ?await sb.auth.signUp({email,password,options:{data:{name:$("authName").value.trim()},emailRedirectTo:location.href}})
+   :await sb.auth.signInWithPassword({email,password});
+  if(r.error)return msg(r.error.message);
+  if(!r.data.session)return msg("Check your email to confirm your account, then log in.",true);
+  enter(r.data.user);
+ });
+ window.resetPassword=async()=>{const email=$("authEmail").value.trim();if(!email)return msg("Type your email first.");
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});msg(error?error.message:"Check your email for a reset link.",!error)};
+ window.logout=async()=>{await sb.auth.signOut();location.reload()};
+ sb.auth.onAuthStateChange((ev,s)=>setTimeout(async()=>{
+  if(ev==="PASSWORD_RECOVERY"){const p=prompt("New password (8+ characters)");if(p){const {error}=await sb.auth.updateUser({password:p});window.alert(error?error.message:"Password changed.")}}
+  if(s)enter(s.user);
+ }));
 })();
 </script>
 </body>
