@@ -149,6 +149,8 @@ textarea{min-height:110px;resize:vertical}
 @keyframes star{to{opacity:.1}}
 @media(prefers-reduced-motion:reduce){.lake rect{animation:none}}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
 
 <body>
@@ -229,6 +231,26 @@ textarea{min-height:110px;resize:vertical}
 
 <!-- DASHBOARD -->
 <section class="page active" id="dashboard">
+<style>
+.couple{max-width:390px;margin:0 auto 18px;border-radius:28px;overflow:hidden;background:#fff;color:#2d4458;position:relative}
+.couple svg{display:block;width:100%;height:auto}
+.couple .bub{position:absolute;background:#fff;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;box-shadow:0 4px 14px #0002}
+.couple .sheet{position:relative;margin-top:-40px;background:#fff;border-radius:28px 28px 0 0;padding:18px 16px;display:grid;gap:14px}
+.couple button{border:0;cursor:pointer;color:#2d4458;font-weight:600}
+.couple .prem{height:88px;border-radius:18px;background:#5b3fb5;color:#fff;font-size:18px}
+.couple .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.couple .tiles button{height:92px;border-radius:18px;font-size:12px;padding:4px}
+.couple .tiles span{display:block;font-size:26px}
+.couple nav{display:flex;justify-content:space-between}
+.couple nav button{background:none;height:44px}
+</style>
+<div class="couple">
+<svg viewBox="0 0 390 540" role="img" aria-label="Illustrated map of you and your partner"><rect width="390" height="540" fill="#e4f1df"/><path d="M340 0C200 180 260 300 120 540L200 540C330 330 270 190 390 40L390 0Z" fill="#b5dcf5"/><path d="M0 80L390 170M0 250L390 330M0 420L390 470M60 0L20 540M180 0L140 540M300 0L380 540" stroke="#fff" stroke-width="9" fill="none"/><path d="M290 170L100 370" stroke="#8a6ad8" stroke-width="3" stroke-dasharray="7 7"/><circle cx="290" cy="160" r="38" fill="#fff"/><circle cx="290" cy="160" r="32" fill="#b34770"/><circle cx="290" cy="153" r="11" fill="#fff"/><path d="M271 182q19 -30 38 0z" fill="#fff"/><text x="290" y="214" text-anchor="middle" font-size="14" font-weight="700" fill="#24445c">Partner</text><circle cx="100" cy="370" r="38" fill="#fff"/><circle cx="100" cy="370" r="32" fill="#416987"/><circle cx="100" cy="363" r="11" fill="#fff"/><path d="M81 392q19 -30 38 0z" fill="#fff"/><text x="100" y="424" text-anchor="middle" font-size="14" font-weight="700" fill="#24445c">You</text></svg>
+<div class="bub" style="left:16px;top:18px">Partner: not connected yet</div>
+<div class="bub" style="right:16px;top:72px">♡ <span id="coupleDays">0</span> days</div>
+<div class="sheet"><button class="prem" disabled>SNLOVE Premium, ₱90 a month<br><small>Coming soon</small></button><div class="tiles"><button onclick="showPage('location')" style="background:#dff1ff"><span>⌖</span>Location</button><button onclick="showPage('letters')" style="background:#ebe5ff"><span>✉</span>Letters</button><button onclick="showPage('calendar')" style="background:#ffe4ee"><span>▦</span>Calendar</button><button onclick="showPage('anniversary')" style="background:#fff0c9"><span>♡</span>Anniversary</button></div><nav><button onclick="showPage('dashboard')">Home</button><button onclick="showPage('letters')">Letters</button><button onclick="showPage('calendar')">Calendar</button><button onclick="showPage('settings')">Settings</button></nav></div>
+</div>
+
 <div id="sm" class="card" style="padding:0;overflow:hidden;background:#0f1530"></div>
 <template id="smt"><style>
 :host{display:block;--night1:#0f1530;--night2:#2b2f66;--ink:#0d1020;--roof:#3a2a4a;--wallA:#3f5278;--wallB:#6a4a78;--floorA:#2a3350;--floorB:#3a2a52;--warm:#ffd98a;}
@@ -365,6 +387,7 @@ if(!reduce){send();setInterval(send,900)}
  </div>
 </section>
 
+<script>(()=>{const a=document.getElementById("dashDays"),f=()=>document.getElementById("coupleDays").textContent=a.textContent;new MutationObserver(f).observe(a,{childList:true});})();</script>
 <!-- PARTNER CONNECTION -->
 <section class="page" id="connection">
  <h2 class="page-heading">Partner connection ♡</h2>
@@ -375,6 +398,7 @@ if(!reduce){send();setInterval(send,900)}
  <p class="muted">Location sharing is optional. You can stop sharing at any time.</p>
  <div class="notice">Your location updates only when you tap. Stop sharing removes it.</div>
  <div class="countdown"><strong id="km">♡</strong><span>between you</span></div>
+ <div class="card"><div id="map" class="map"></div></div>
  <div class="card">
   <h3>Your location sharing</h3>
   <p id="locationResult">Location sharing is off.</p>
@@ -387,6 +411,14 @@ if(!reduce){send();setInterval(send,900)}
  <div class="card">
   <h3>Partner location</h3>
   <p id="partnerLocation">No partner location is being shared.</p>
+ </div>
+ <div class="card">
+  <h3>Premium 🔒 Battery and weather</h3>
+  <p class="muted">See your partner’s battery percentage and local weather, only while they choose to share.</p>
+  <p><b>From ₱90 a month</b></p>
+  <div class="row"><div style="flex:1;background:#eef8ff;color:#39566e;border-radius:12px;padding:12px">Partner battery<br><b style="font-size:26px">🔒</b></div><div style="flex:1;background:#eef8ff;color:#39566e;border-radius:12px;padding:12px">Partner weather<br><b style="font-size:26px">🔒</b></div></div>
+  <button class="primary" disabled>₱90 a month, coming soon</button>
+  <p class="small" id="myStats"></p>
  </div>
 </section>
 
@@ -653,7 +685,7 @@ function showPage(id){
  $("sidebar").classList.remove("open");
 
  if(id==="location"){
-  setTimeout(initMap,150);
+  setTimeout(()=>{initMap();drawMap()},150);
  }
 }
 
@@ -944,6 +976,19 @@ function changeTheme(theme){
  applyTheme(theme);
 }
 
+async function drawMap(){
+ const me=people[uid];
+ if(map)map.invalidateSize();
+ if(!map||!me||me.lat==null){ if(marker){marker.remove();marker=null} return; }
+ const at=[me.lat,me.lon];
+ if(marker)marker.setLatLng(at);else marker=L.circleMarker(at,{radius:9}).addTo(map).bindTooltip("You");
+ map.setView(at,12);
+ let battery="not available on this browser",weather="not available";
+ try{battery=Math.round((await navigator.getBattery()).level*100)+"%"}catch{}
+ try{const c=(await(await fetch("https://api.open-meteo.com/v1/forecast?latitude="+at[0]+"&longitude="+at[1]+"&current=temperature_2m")).json()).current;weather=Math.round(c.temperature_2m)+"°C"}catch{}
+ $("myStats").textContent="Yours now. Battery: "+battery+". Temperature: "+weather+" (Open-Meteo).";
+}
+
 function initMap(){
  if(map || !window.L) return;
 
@@ -952,6 +997,7 @@ function initMap(){
  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
   attribution:"&copy; OpenStreetMap contributors"
  }).addTo(map);
+ drawMap();
 }
 
 function startLocation(){
@@ -1090,6 +1136,7 @@ function startLocation(){
 }
 function stopLocation(){put(null,null,"")}
 function showPeople(){
+ drawMap();
  const me=people[uid]||{},them=Object.entries(people).filter(([k])=>k!==uid).map(x=>x[1])[0];
  const name=me.name||"You";
  $("profileName").textContent=name;$("displayName").value=me.name||"";
